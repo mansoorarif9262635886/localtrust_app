@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">LocalTrust</string>
+    <string name="title_activity_main">LocalTrust</string>
+    <string name="package_name">com.localtrust.barasat</string>
+    <string name="custom_url_scheme">com.localtrust.barasat</string>
+</resources>

@@ -11,7 +11,11 @@ node_modules/
 server/node_modules/
 
 # Build & logs
+www/
 android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
 dist/
 build/
 npm-debug.log*
