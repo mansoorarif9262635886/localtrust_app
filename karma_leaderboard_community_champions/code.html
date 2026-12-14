@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Karma Leaderboard - LocalTrust</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter for Civic Link style -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from system prompt -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "12px",
+                      "stack-sm": "4px",
+                      "gutter": "16px",
+                      "base": "8px",
+                      "container-margin": "24px",
+                      "stack-lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: theme('colors.background'); color: theme('colors.on-background'); margin: 0; padding: 0; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .podium-1 { transform: scale(1.05); z-index: 10; border: 2px solid theme('colors.primary'); box-shadow: 0 10px 15px -3px rgba(56, 102, 99, 0.2); }
+        .podium-2 { transform: translateY(16px); z-index: 9; }
+        .podium-3 { transform: translateY(24px); z-index: 8; }
+        
+        /* Utility styles for scrollbar if needed */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: theme('borderRadius.full'); }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen">
+<!-- Mobile Top App Bar (Hidden on md and above) -->
+<header class="md:hidden flex justify-between items-center w-full px-container-margin h-16 sticky top-0 z-50 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">LocalTrust</h1>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Notifications" class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full p-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="Search" class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full p-2">
+<span class="material-symbols-outlined">search</span>
+</button>
+<img data-user-avatar="1" alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='36' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E"/>
+</div>
+</header>
+<!-- Side NavBar (Visible on md and above) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full w-60 flex-col z-40 bg-surface-container-low border-r border-outline-variant p-6">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">LocalTrust</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Neighborly Action</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg text-label-md font-label-md font-semibold mb-8 hover:bg-primary-fixed-dim transition-colors shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">flag</span> Report Issue
+        </button>
+<ul class="flex-1 flex flex-col gap-2">
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">forum</span> Local Feed
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">map</span> Community Map
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">storefront</span> Business Directory
+                </a></li>
+<li><a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="text-label-md font-label-md">Tool Library</span>
+</a></li>
+<li>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 scale-95 transition-transform duration-150 text-label-md font-label-md font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span> Leaderboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">stars</span> Karma Profile
+                </a>
+</li>
+</ul>
+<ul class="mt-auto flex flex-col gap-2 pt-6 border-t border-outline-variant">
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-variant transition-all text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">help</span> Support
+                </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-60 p-container-margin w-full max-w-[1280px] mx-auto min-h-screen pb-24 md:pb-container-margin relative">
+<!-- Header Section -->
+<header class="mb-stack-lg">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-background mb-stack-sm">Karma Leaderboard</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">
+                Recognizing the everyday heroes making our community better. Karma points are earned by helping neighbors, organizing events, and resolving local queries. <a class="text-primary hover:underline font-medium" href="#">Learn more about Karma.</a>
+</p>
+</header>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter md:gap-stack-lg">
+<!-- Left Column: Podium & List (Spans 8 columns on large screens) -->
+<div class="lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Filters Bar -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center bg-surface-container-low rounded-lg p-1">
+<button class="px-4 py-1.5 rounded-md bg-white text-on-surface text-label-md font-label-md shadow-sm border border-outline-variant">This Month</button>
+<button class="px-4 py-1.5 rounded-md text-on-surface-variant hover:bg-surface-variant text-label-md font-label-md transition-colors">All Time</button>
+</div>
+<div class="flex items-center bg-surface-container-low rounded-lg p-1">
+<button class="px-4 py-1.5 rounded-md bg-white text-on-surface text-label-md font-label-md shadow-sm border border-outline-variant">Neighborhood</button>
+<button class="px-4 py-1.5 rounded-md text-on-surface-variant hover:bg-surface-variant text-label-md font-label-md transition-colors">City-Wide</button>
+</div>
+</div>
+<!-- Top 3 Podium Section -->
+<section class="bg-gradient-to-b from-primary-fixed to-surface-container-lowest rounded-2xl p-8 border border-outline-variant relative overflow-hidden flex flex-col items-center justify-end min-h-[360px]">
+<!-- Background subtle pattern -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(theme('colors.primary') 1px, transparent 1px); background-size: 20px 20px;"></div>
+<h2 class="absolute top-6 left-6 text-headline-md font-headline-md text-on-primary-container z-10 flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500" style="font-variation-settings: 'FILL' 1;">emoji_events</span> Top Contributors
+                    </h2>
+<div class="flex items-end justify-center gap-4 md:gap-8 w-full mt-12 z-10 relative">
+<!-- Rank 2 -->
+<div class="flex flex-col items-center podium-2">
+<div class="relative mb-2">
+<img alt="Rank 2 Avatar" class="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-surface-container-lowest object-cover shadow-sm" data-alt="Portrait of an older woman with silver hair, warm smile, wearing a casual garden sweater, bright outdoor natural lighting, high quality portrait photography, clean white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBejLWExlnPD1ZA3XPEJCQVkL-HhR2Ks5vcugMBIN645ZJ-aIds423UuVshxozerVEqCaVDRH6CAFIygGVoWukOVUscijNvoG_4jmIOOkBptGwSliUMzgPSfLCzDmR5CCBTowIFwz4Hn4BzTKFygzK0pBUwDeC1HMYYtFDCDBkc05fjnsZdjPMdrSeLyww45hpvnWztY72CtpE4iIXShZDuMEG7XKVU2kTNwmyt2c6QVVOeEM6QDmhB"/>
+<div class="absolute -bottom-3 -right-2 bg-surface-container-lowest rounded-full p-0.5 shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-slate-400 text-lg" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+</div>
+<h3 class="text-label-md font-label-md text-on-surface mt-2">Moumita Das</h3>
+<p class="text-label-sm font-label-sm text-primary font-bold">1,840 K</p>
+<div class="w-24 md:w-32 bg-secondary-fixed-dim rounded-t-lg h-24 mt-4 flex items-center justify-center text-on-secondary-fixed text-headline-lg font-headline-lg opacity-80 border-t border-x border-outline/20">2</div>
+</div>
+<!-- Rank 1 -->
+<div class="flex flex-col items-center podium-1">
+<div class="relative mb-2">
+<img alt="Rank 1 Avatar" class="w-20 h-20 md:w-24 md:h-24 rounded-full border-4 border-primary object-cover shadow-md" data-alt="Portrait of a middle aged man with a beard, wearing a plaid shirt, friendly confident expression, soft warm indoor lighting, high definition, clean bright background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDLrGiixImxaFP3HIGfMBlGRbZ9oLUUqz64OibpgTMXBv1jRayJcx4uhy6MnUS8jbALw9xw1L10d2hoUYIhFXxSPyBh9WsDHnsZbwQSaHxU1prjSmGc3oI9rU9Yaasnzttax2wJ1gqurvEpqfAD0YrZMlTxaG_uJjDvJwqYDdS4su3HZU65UPgOU7UF1hXoOmI3JMGnsIKb2bJzXO-G38INvcSWUs-ZqLSMFf6LksxcLxV0Fx2fjtx"/>
+<div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-surface-container-lowest rounded-full p-1 shadow-md border border-outline-variant z-10">
+<span class="material-symbols-outlined text-amber-500 text-xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mt-3">Sourav Sen</h3>
+<div class="flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded-full mt-1 border border-primary/20 shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="text-label-md font-label-md text-primary font-bold">2,450 K</p>
+</div>
+<div class="w-28 md:w-36 bg-primary rounded-t-lg h-32 mt-4 flex items-center justify-center text-on-primary text-headline-lg font-headline-lg shadow-inner">1</div>
+</div>
+<!-- Rank 3 -->
+<div class="flex flex-col items-center podium-3">
+<div class="relative mb-2">
+<img alt="Rank 3 Avatar" class="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-surface-container-lowest object-cover shadow-sm" data-alt="Portrait of a young asian woman with glasses, smiling brightly, wearing a plain teal t-shirt, soft studio lighting, professional portrait style, neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoAjWUu45g71w_XuZsRVyCjPRIC7O0XLTDD8vws0FUDZ-iLipqLvy4IByDZYHuVGWOqFnsiRxlWnbiYQd0ZlC5QiDhmCEXQt3DLteAPNdIWHQMQ-y_UlvOf9an9_1KU0a35FOoo4M2JQQMwB0gWq0_OBIqS9dFuPyY5_fio9G_rjnR4o-wT9Lrn-KCzoAQekcGVXD7mQHb4fO6LxGcKkzHFnse54VTHGMaGb-McRoxq3sYn0Jjb2DI"/>
+<div class="absolute -bottom-3 -left-2 bg-surface-container-lowest rounded-full p-0.5 shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-amber-700 text-lg" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+</div>
+<h3 class="text-label-md font-label-md text-on-surface mt-2">Rituparna Ghosh</h3>
+<p class="text-label-sm font-label-sm text-primary font-bold">1,620 K</p>
+<div class="w-24 md:w-32 bg-secondary-fixed-dim rounded-t-lg h-20 mt-4 flex items-center justify-center text-on-secondary-fixed text-headline-lg font-headline-lg opacity-80 border-t border-x border-outline/20">3</div>
+</div>
+</div>
+</section>
+<!-- Detailed Rankings List -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-4 bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+<h2 class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Community Standings (4-50)</h2>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- List Item 4 -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-bright transition-colors group">
+<span class="text-label-md font-label-md text-on-surface-variant w-6 text-center">4</span>
+<img alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="Small circular avatar of a young man, casual clothing, bright lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFiKKcAdvsMBEx2oh1JZZDK1h_NFzFP8q7NHMU18JCskyXsBykL93eIoO7v49KunZCctR6NkBylr0WncXfG3KNXqaRUahcnV1UtZALexHznrJOnR_Xrn_rq3jpnmpe4xrf8eX7XUztWoclRzs6bvFS-ABF-Tx8RnM1hU41GXJjvaWiLFsOQT25cSFKVWSA1iKnPY2BmVcVY8oFzURfZF3eTsy9JmJ1Hcfgu5kgTZVH3rI9cJ0mlKMz"/>
+<div class="flex-1 min-w-0">
+<h4 class="text-body-md font-body-md font-medium text-on-surface truncate">Debashis Roy</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1 truncate">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Kazipara, Barasat (700124)
+                                </p>
+</div>
+<div class="text-right">
+<span class="text-body-md font-body-md font-bold text-primary">1,405 K</span>
+</div>
+<button aria-label="View Profile" class="hidden md:flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-variant text-primary transition-colors" title="View Impact Profile">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- List Item 5 -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-bright transition-colors group">
+<span class="text-label-md font-label-md text-on-surface-variant w-6 text-center">5</span>
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-label-md border border-outline-variant">
+                                SS
+                            </div>
+<div class="flex-1 min-w-0">
+<h4 class="text-body-md font-body-md font-medium text-on-surface truncate">Subhajit Sen</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1 truncate">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Colony More, Barasat (700124)
+                                </p>
+</div>
+<div class="text-right">
+<span class="text-body-md font-body-md font-bold text-primary">1,280 K</span>
+</div>
+<button aria-label="View Profile" class="hidden md:flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-variant text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- List Item 6 -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-bright transition-colors group bg-surface-container-low/50">
+<span class="text-label-md font-label-md text-on-surface-variant w-6 text-center">6</span>
+<img alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="Small circular avatar of an elderly man wearing glasses, warm smile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm0y3ZWzh6DOiY4p0Ni_lkZ_r4nwkPRQVlh_oTQ25vGrc8YekLhk2HzYYfYWaJPGgsNFI_mF7J6Mw0v14Xe8ETpyToSPIcpugJqug9NEngdonf5QqjQ-XKgUMd3npdc4DAXPvxCDpC94fSiKBmejDF7RSrsYDgSB33JYhYpZ4aiSPa5NZC1Fv3KT9_ODYQDZugaQt2WUXiS4IL_MCj8ua8yCwDb8ru_EdQsiyOSfALTS1aTRwFaEOV"/>
+<div class="flex-1 min-w-0 flex items-center gap-2">
+<div>
+<h4 class="text-body-md font-body-md font-medium text-on-surface truncate">Sandeep Mukherjee</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1 truncate">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Banamalipur, Barasat (700124)
+                                    </p>
+</div>
+<span class="hidden sm:inline-flex items-center gap-1 bg-tertiary-container/30 text-tertiary text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border border-tertiary/20">
+<span class="material-symbols-outlined text-[12px]">local_fire_department</span> Hot Streak
+                                </span>
+</div>
+<div class="text-right">
+<span class="text-body-md font-body-md font-bold text-primary">1,150 K</span>
+</div>
+<button aria-label="View Profile" class="hidden md:flex items-center justify-center w-8 h-8 rounded-full hover:bg-surface-variant text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="p-4 bg-surface flex justify-center border-t border-outline-variant">
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                            Load More <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Right Column: Personal Stats & Legends (Spans 4 columns on large screens) -->
+<div class="lg:col-span-4 flex flex-col gap-stack-lg relative">
+<!-- Sticky Container for Sidebar -->
+<div class="sticky top-24 flex flex-col gap-stack-lg">
+<!-- Your Standing Card (Glassmorphism inspired but adhering to utility colors) -->
+<section class="bg-surface-container-highest border border-primary/20 rounded-xl p-6 shadow-sm relative overflow-hidden">
+<!-- Decorative top accent -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+<div class="flex items-center gap-4 mb-6">
+<div class="relative">
+<img data-user-avatar="1" alt="Your Avatar" class="w-14 h-14 rounded-full border-2 border-surface object-cover shadow-sm" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='36' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E"/>
+<div class="absolute -bottom-1 -right-1 bg-primary text-on-primary text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center border border-surface">
+                                    ★
+                                </div>
+</div>
+<div>
+<h2 data-user-display-name="1" class="text-headline-md font-headline-md text-on-surface">Sign In / Account</h2>
+<p data-user-karma-points="1" class="text-label-sm font-label-sm text-on-surface-variant">Sign in to view Karma</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-4 border border-outline-variant mb-4">
+<div class="flex justify-between items-end mb-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Current Karma</span>
+<span id="preview-karma" class="text-headline-md font-headline-md text-primary font-bold">0</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-variant rounded-full h-2 mt-2 mb-1">
+<div class="bg-primary h-2 rounded-full" style="width: 65%"></div>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant text-right">
+                                115 K to <strong class="text-on-surface">Trusted Local</strong> status
+                            </p>
+</div>
+<button class="w-full bg-surface text-primary border border-primary hover:bg-primary/5 transition-colors py-2 rounded-lg text-label-md font-label-md font-semibold flex items-center justify-center gap-2">
+                            View Impact Profile
+                        </button>
+</section>
+<!-- Milestones & Badges Legend Bento Box -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<h3 class="text-body-lg font-body-lg font-semibold text-on-surface flex items-center gap-2 mb-4 pb-2 border-b border-outline-variant">
+<span class="material-symbols-outlined text-outline">info</span> Badges Legend
+                        </h3>
+<div class="flex flex-col gap-4">
+<div class="flex items-start gap-3">
+<div class="bg-primary/10 p-2 rounded-full text-primary mt-0.5 border border-primary/20 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">Trusted Local Hero</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Awarded at 2,000 Karma. Verifies long-standing reliable community members.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="bg-tertiary-container/30 p-2 rounded-full text-tertiary mt-0.5 border border-tertiary/20 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">First Responder</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Quickest to offer help on urgent neighbor alerts consistently.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="bg-secondary-container/50 p-2 rounded-full text-secondary mt-0.5 border border-secondary/20 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">handshake</span>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-on-surface">Top Helper</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Resolved over 50 community requests or queries.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav Bar (Visible on mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant h-16 flex justify-around items-center z-50 pb-safe">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors p-2" href="#">
+<span class="material-symbols-outlined text-xl">forum</span>
+<span class="text-[10px] font-label-sm">Feed</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors p-2" href="#">
+<span class="material-symbols-outlined text-xl">map</span>
+<span class="text-[10px] font-label-sm">Map</span>
+</a>
+<!-- Active Tab Indicator -->
+<a class="flex flex-col items-center gap-1 text-primary font-bold p-2 relative" href="#">
+<div class="absolute -top-1 w-8 h-1 bg-primary rounded-b-full"></div>
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="text-[10px] font-label-sm">Ranks</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors p-2" href="#">
+<span class="material-symbols-outlined text-xl">stars</span>
+<span class="text-[10px] font-label-sm">Profile</span>
+</a>
+</nav>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Safety Alerts - LocalTrust</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "4px",
+                    "base": "8px",
+                    "container-margin": "24px",
+                    "stack-lg": "24px",
+                    "stack-md": "12px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex font-body-md overflow-x-hidden">
+<!-- Shared Left Sidebar -->
+<aside id="lt-shared-sidebar" data-active="safety"></aside>
+<!-- Main Shell Content -->
+<div class="lt-shell-content bg-surface">
+<!-- Unified Top Header -->
+<header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30 h-16">
+<div class="flex justify-between items-center px-4 md:px-6 h-full w-full max-w-[1280px] mx-auto gap-4">
+<div class="flex items-center gap-2 md:hidden shrink-0">
+<button class="text-primary hover:bg-surface-container p-2 rounded-lg transition-colors" aria-label="Toggle menu">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary font-bold tracking-tight">LocalTrust</h1>
+</div>
+<div class="flex-1 max-w-md hidden md:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-full text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search safety alerts..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3 ml-auto shrink-0">
+<button class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors relative" aria-label="Notifications">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="bg-[#0f766e] hover:bg-[#115e59] text-white font-label-md text-label-md px-4 h-10 rounded-lg transition-colors hidden sm:inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0">
+<span class="material-symbols-outlined text-[18px]">add_alert</span>
+<span>Report an Alert</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant shrink-0">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A small, professional portrait photograph of an adult serving as a user profile picture, captured with soft, natural lighting on a neutral grey background. The styling is simple and high-trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWPvYF0tb5Y568PcnDhT8oz4IVYYBtyWfG0LWhcg1MTzwNXVmOKIN7EyF5s6AZLX2IZyFZgwpvvRpsCySplld75wNdpO9Uneec983IiDxG-XvtY6dJf1K7a21ctFXBqp6YpvUWsx3cTKbQjye_gRsRIn04As73FjimqC5oonO6jFSj_WJQ9MR9ia3SMSu6l7OvUZkW_J2Ag2OMsFvxyjbwN-DWyfBgLq59Ioq0LiPW017bP_EMWEni"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1280px] mx-auto px-4 md:px-6 py-6 pb-24 md:pb-10 flex flex-col gap-6">
+<!-- Header Section -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface">Safety Alerts</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">Real-time safety updates for your neighborhood.</p>
+</div>
+<div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+<button class="bg-surface-container-lowest text-on-surface font-label-md text-label-md px-4 h-9 rounded-full hover:bg-surface-container-low transition-colors inline-flex items-center gap-1.5 border border-outline-variant whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>Filter</span>
+</button>
+<button class="bg-[#0f766e] hover:bg-[#115e59] text-white font-label-md text-label-md px-4 h-9 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-sm whitespace-nowrap sm:hidden">
+<span class="material-symbols-outlined text-[18px]">add_alert</span>
+<span>Report an Alert</span>
+</button>
+</div>
+</div>
+<!-- Standardized Severity & Category Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto py-0.5 hide-scrollbar">
+<button data-alert-filter="all" class="lt-filter-pill bg-[#0f766e] text-white border border-[#0f766e]">All</button>
+<button data-alert-filter="urgent" class="lt-filter-pill bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">Urgent</button>
+<button data-alert-filter="weather" class="lt-filter-pill bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">Weather</button>
+<button data-alert-filter="traffic" class="lt-filter-pill bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">Traffic/Security</button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Left Column: Active Alerts & Feed (8 columns) -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<!-- 1. Active Emergency Alerts (High Priority) -->
+<section class="bg-error-container border border-[#ffb4ab] rounded-xl p-5 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-error opacity-5 rounded-bl-full pointer-events-none"></div>
+<div class="flex items-start gap-4 relative z-10">
+<div class="bg-error text-on-error p-3 rounded-full flex-shrink-0 animate-pulse">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-headline-md font-headline-md text-on-error-container">Heavy Monsoon Rain &amp; Waterlogging Alert</h3>
+<span class="bg-error text-on-error font-label-sm text-label-sm px-2 py-1 rounded-md uppercase tracking-wider">Critical</span>
+</div>
+<p class="text-body-md font-body-md text-on-error-container mb-3 opacity-90">IMD Kolkata &amp; West Bengal Disaster Management have issued an orange alert for Barasat &amp; North 24 Parganas until 8:00 PM. Expect heavy rain, gusts up to 65 km/h, and waterlogging near Colony More underpass.</p>
+<div class="flex gap-3 mt-4">
+<button class="bg-error text-on-error font-label-md text-label-md px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">
+                                    Acknowledge
+                                </button>
+<button class="bg-transparent border border-error text-error font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-error/10 transition-colors">
+                                    More Info
+                                </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Community Safety Feed -->
+<section class="flex flex-col gap-4">
+<h3 class="text-headline-md font-headline-md text-on-surface border-b border-outline-variant pb-2">Recent Community Updates</h3>
+<!-- Feed Item 1 (Suspicious Activity) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md transition-shadow relative">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">visibility</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-label-md text-[16px] text-on-surface">WBSEDCL Scheduled Feeder Maintenance</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 2 hrs ago • 
+                                             <span class="material-symbols-outlined text-[14px]">location_on</span> Banamalipur &amp; Kazipara, Barasat (700124)
+                                         </p>
+</div>
+<span class="bg-surface-variant text-on-surface-variant font-label-sm text-[11px] px-2 py-1 rounded-md">Moderate</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface mt-2 text-sm">Planned 11 kV feeder maintenance by WBSEDCL Barasat Division from 2:00 PM to 4:30 PM. Please keep inverters charged; call 19121 for emergency power faults.</p>
+<div class="flex items-center gap-4 mt-3 pt-3 border-t border-surface-variant">
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-sm font-label-md">
+<span class="material-symbols-outlined text-[18px]">verified</span> Verify (12)
+                                     </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-sm font-label-md">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span> Comment (3)
+                                     </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Feed Item 2 (Traffic Incident) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] hover:shadow-md transition-shadow relative">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">traffic</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-label-md text-[16px] text-on-surface">Traffic Diversion: Champadali More &amp; Taki Road</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span> Barasat Municipality • 
+                                             <span class="material-symbols-outlined text-[14px]">schedule</span> 4 hrs ago
+                                         </p>
+</div>
+<span class="bg-tertiary-container/50 text-on-tertiary-container font-label-sm text-[11px] px-2 py-1 rounded-md">Low</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface mt-2 text-sm">Barasat Municipality stormwater drain desilting is underway along Taki Road near Champadali More. Light vehicles are diverted via Krishnanagar Road until tomorrow morning.</p>
+<div class="flex items-center gap-4 mt-3 pt-3 border-t border-surface-variant">
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-sm font-label-md">
+<span class="material-symbols-outlined text-[18px]">verified</span> Verify (9)
+                                     </button>
+<button class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-sm font-label-md">
+<span class="material-symbols-outlined text-[18px]">chat_bubble</span> Comment (2)
+                                     </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<button class="w-full py-3 bg-surface-container-highest text-on-surface font-label-md rounded-lg hover:bg-surface-variant transition-colors border border-outline-variant">
+                    Load More Updates
+                </button>
+</div>
+<!-- Right Column: Map, Stats, Resources (4 columns) -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<!-- 3. Safety Statistics & Radar Map -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="p-4 border-b border-outline-variant">
+<h3 class="font-label-md text-[16px] text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">radar</span> Neighborhood Radar
+                        </h3>
+</div>
+<div class="relative h-48 w-full bg-surface-variant overflow-hidden">
+<!-- Live Leaflet Radar Map (Barasat, Kolkata: 22.7248, 88.4789) -->
+<div id="barasat-safety-map" class="w-full h-full z-0" data-location="Barasat, Kolkata (700124)"></div>
+</div>
+<div class="p-4 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-3 rounded-lg text-center">
+<span class="block text-headline-md font-headline-md text-primary">3</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Active Alerts (24h)</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg text-center">
+<span class="block text-headline-md font-headline-md text-secondary">12</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Verified Reports</span>
+</div>
+</div>
+</section>
+<!-- 4. Emergency Preparedness Resources -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 shadow-sm">
+<h3 class="font-label-md text-[16px] text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">health_and_safety</span> Preparedness
+                    </h3>
+<ul class="flex flex-col gap-3">
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container-low border border-transparent hover:border-outline-variant transition-all group" href="#">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-sm text-on-surface">Digital Safety Handbook</h4>
+<p class="text-label-sm text-on-surface-variant">Local emergency protocols</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container-low border border-transparent hover:border-outline-variant transition-all group" href="#">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">map</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-sm text-on-surface">Evacuation Routes</h4>
+<p class="text-label-sm text-on-surface-variant">Find your nearest shelter</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+</li>
+</ul>
+</section>
+<!-- 5. Report an Incident CTA (Fallback for Mobile) -->
+<div class="md:hidden mt-2">
+<button class="w-full bg-error text-on-error font-label-md text-label-md py-4 rounded-xl shadow-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[24px]">report</span>
+                        Report Emergency Issue
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container-low border-t border-outline-variant z-50 pb-safe">
+<ul class="flex justify-around items-center p-2">
+<li>
+<a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-label-sm mt-1">Home</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="text-[10px] font-label-sm mt-1">Community</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center p-2 text-primary font-bold" href="#">
+<div class="bg-secondary-container px-4 py-1 rounded-full mb-1">
+<span class="material-symbols-outlined text-[24px] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<span class="text-[10px] font-label-sm">Alerts</span>
+</a>
+</li>
+<li>
+<a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+<span class="text-[10px] font-label-sm mt-1">Resources</span>
+</a>
+</li>
+</ul>
+</nav>
+<script src="../sidebar.js" defer></script>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

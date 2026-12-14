@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocalTrust - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "stack-md": "12px",
+                      "gutter": "16px",
+                      "stack-sm": "4px",
+                      "container-margin": "24px",
+                      "stack-lg": "24px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #386663;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #386663;
+        }
+        .toggle-checkbox {
+            right: 0;
+            z-index: 1;
+            border-color: #c0c8c7;
+            transition: all 0.3s;
+        }
+        .toggle-label {
+            width: 3rem;
+            height: 1.5rem;
+            background-color: #e2e3e2;
+            border-radius: 9999px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .toggle-label::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 1.25rem;
+            height: 1.25rem;
+            background-color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .toggle-checkbox:checked + .toggle-label::after {
+            transform: translateX(1.5rem);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col p-base gap-stack-md bg-surface-container-low border-r border-outline-variant h-full w-60 fixed left-0 top-0 z-40">
+<div class="px-gutter py-stack-md flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden flex-shrink-0">
+<img data-user-avatar="1" alt="User avatar" class="w-full h-full object-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='36' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E"/>
+</div>
+<div class="min-w-0">
+<h1 data-user-display-name="1" class="font-headline-md text-headline-md font-bold text-primary truncate w-full">Sign In / Account</h1>
+<p data-user-karma-label="1" class="font-label-sm text-label-sm text-secondary truncate w-full">Sign in to earn Karma</p>
+</div>
+</div>
+<ul class="flex-1 flex flex-col gap-1 w-full">
+<li>
+<a class="flex items-center gap-3 px-gutter py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+                    Home
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-gutter py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">groups</span>
+                    Community
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-gutter py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">emergency</span>
+                    Safety Alerts
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-gutter py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">location_city</span>
+                    Resources
+                </a></li>
+<li><a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="text-label-md font-label-md">Tool Library</span>
+</a></li>
+<li>
+<a class="flex items-center gap-3 px-gutter py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<button class="mt-auto flex items-center justify-center gap-2 bg-primary text-on-primary rounded-lg py-3 px-4 font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Report
+        </button>
+</nav>
+<!-- TopAppBar (Mobile) -->
+<header class="md:hidden flex justify-between items-center px-container-margin h-16 max-w-[1280px] mx-auto bg-surface fixed top-0 w-full border-b border-outline-variant z-40">
+<h1 class="font-headline-lg text-headline-lg-mobile font-bold text-primary">LocalTrust</h1>
+<div class="flex items-center gap-4">
+<button class="text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-stack-md bg-surface border-t border-outline-variant rounded-t-xl shadow-sm pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform p-2 min-w-[64px]" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform p-2 min-w-[64px]" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">verified_user</span>
+<span class="font-label-sm text-label-sm">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform p-2 min-w-[64px]" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="font-label-sm text-label-sm">Activity</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform min-w-[64px]" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm font-bold">Settings</span>
+</a>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-60 pt-16 md:pt-0 pb-24 md:pb-0 min-h-screen">
+<div class="max-w-[1024px] mx-auto px-gutter md:px-container-margin py-stack-lg md:py-12">
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Settings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your account preferences, privacy controls, and notifications.</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Settings Sub-Nav (Desktop Tabs) -->
+<aside class="hidden lg:block w-60 flex-shrink-0">
+<nav class="sticky top-8 flex flex-col gap-2">
+<button class="flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md w-full text-left transition-colors">
+<span class="material-symbols-outlined text-primary">notifications</span>
+                            Notifications
+                        </button>
+<button class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-surface-container text-on-surface-variant font-label-md text-label-md w-full text-left transition-colors">
+<span class="material-symbols-outlined">security</span>
+                            Privacy &amp; Security
+                        </button>
+<button class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-surface-container text-on-surface-variant font-label-md text-label-md w-full text-left transition-colors">
+<span class="material-symbols-outlined">manage_accounts</span>
+                            Account
+                        </button>
+<button class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-surface-container text-on-surface-variant font-label-md text-label-md w-full text-left transition-colors">
+<span class="material-symbols-outlined">tune</span>
+                            Community Preferences
+                        </button>
+</nav>
+</aside>
+<!-- Settings Content Area -->
+<div class="flex-1 flex flex-col gap-8 max-w-[720px]">
+<!-- Section: Notifications -->
+<section class="bg-surface rounded-xl border border-outline-variant p-6 shadow-sm" id="notifications">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-surface-container-high">
+<span class="material-symbols-outlined text-primary text-2xl lg:hidden">notifications</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Notifications</h3>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">New Query Alerts</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Get notified when neighbors ask for help nearby.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle1" name="toggle1" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle1"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Reply Notifications</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Alerts when someone responds to your posts.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle2" name="toggle2" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle2"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Karma Milestones</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Weekly summaries of your community impact.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle3" name="toggle3" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle3"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface flex items-center gap-2">
+                                        Safety Alerts
+                                        <span class="bg-error-container text-on-error-container text-[10px] uppercase font-bold px-2 py-0.5 rounded-full">Important</span>
+</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Critical local safety and emergency updates.</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle4" name="toggle4" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer" for="toggle4"></label>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-surface-container-high flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-5 py-2.5 rounded-lg hover:bg-surface-tint transition-colors shadow-sm" type="button">Save Preferences</button>
+</div>
+</section>
+<!-- Section: Editable Profile & Barasat Location Settings -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm" id="profile-quick-edit">
+<div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-surface-container-high">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">manage_accounts</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Profile &amp; Home Location</h3>
+</div>
+<button type="button" data-detect-profile-loc="1" class="text-primary font-label-sm text-[13px] font-semibold hover:underline inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">my_location</span> Detect Location
+</button>
+</div>
+<form id="lt-settings-profile-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="set-name">Full Name</label>
+<input id="set-name" data-profile-field="name" type="text" value="Ananya Roy" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="set-email">Email</label>
+<input id="set-email" data-profile-field="email" type="email" value="ananya.roy@localtrust.in" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="set-area">Home Neighborhood (Barasat / Kolkata)</label>
+<input id="set-area" data-profile-field="approximateArea" type="text" value="Kazipara, Barasat (700124)" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1" for="set-radius">Default Geo-Fence Radius</label>
+<select id="set-radius" data-profile-field="defaultRadiusKm" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option value="1">1 km</option>
+<option value="5" selected>5 km</option>
+<option value="10">10 km</option>
+</select>
+</div>
+<div class="md:col-span-2 flex justify-end pt-2 border-t border-surface-container-high">
+<button type="submit" data-save-profile-btn="1" class="bg-[#0f766e] hover:bg-[#115e59] text-white font-label-md text-label-md px-5 py-2.5 rounded-lg transition-colors shadow-sm">Save Changes</button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple script to handle sub-nav selection visually for prototype
+        document.querySelectorAll('aside nav button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Reset all
+                document.querySelectorAll('aside nav button').forEach(btn => {
+                    btn.classList.remove('bg-surface-container-high', 'text-on-surface');
+                    btn.classList.add('hover:bg-surface-container', 'text-on-surface-variant');
+                    btn.querySelector('span').classList.remove('text-primary');
+                });
+                
+                // Set active
+                this.classList.remove('hover:bg-surface-container', 'text-on-surface-variant');
+                this.classList.add('bg-surface-container-high', 'text-on-surface');
+                this.querySelector('span').classList.add('text-primary');
+            });
+        });
+    </script>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

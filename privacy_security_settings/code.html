@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Privacy &amp; Security - LocalTrust</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "stack-md": "12px",
+                        "stack-sm": "4px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen py-container-margin px-stack-md overflow-y-auto bg-surface-container-lowest dark:bg-inverse-surface shadow-sm h-full w-60 fixed left-0 top-0 z-40">
+<div class="mb-stack-lg px-stack-md">
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">LocalTrust</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Your Neighborhood Hub</p>
+</div>
+<ul class="flex flex-col gap-2 flex-grow">
+<li>
+<a class="flex items-center gap-stack-md text-on-surface-variant dark:text-on-surface-variant px-stack-md py-stack-md hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md text-on-surface-variant dark:text-on-surface-variant px-stack-md py-stack-md hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Community</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md text-on-surface-variant dark:text-on-surface-variant px-stack-md py-stack-md hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-label-md text-label-md">Safety Alerts</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-stack-md text-on-surface-variant dark:text-on-surface-variant px-stack-md py-stack-md hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md">Resources</span>
+</a></li>
+<li><a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="text-label-md font-label-md">Tool Library</span>
+</a></li>
+<li>
+<a class="flex items-center gap-stack-md bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-lg px-stack-md py-stack-md hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all active:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-stack-lg">
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-full font-label-md text-label-md hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-sm">volunteer_activism</span>
+                Offer Help
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-60 w-full h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center px-container-margin py-base w-full max-w-[1280px] mx-auto z-50 sticky top-0 md:static">
+<!-- Mobile Brand (Hidden on Desktop since Sidebar has it) -->
+<div class="md:hidden flex items-center gap-3">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">LocalTrust</h1>
+</div>
+<!-- Empty div for spacing on desktop when search is left-aligned conceptually, but here we center/right align it for balance -->
+<div class="hidden md:block flex-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">Privacy &amp; Security</h2>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-100 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-100 flex items-center justify-center relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
+<img data-user-avatar="1" alt="User profile" class="w-full h-full object-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='36' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E"/>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Area -->
+<main class="flex-1 overflow-y-auto p-container-margin md:p-stack-lg bg-surface">
+<div class="max-w-4xl mx-auto space-y-stack-lg pb-24 md:pb-8">
+<header class="mb-8 md:hidden">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Privacy &amp; Security</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your data, visibility, and account protection.</p>
+</header>
+<div class="hidden md:block mb-8">
+<p class="font-body-lg text-body-lg text-on-surface-variant">Manage your data, visibility, and account protection.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<!-- Identity & Trust Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-stack-lg shadow-sm">
+<div class="flex items-center gap-3 mb-6 border-b border-outline-variant pb-4">
+<div class="p-2 bg-primary-container text-on-primary-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Identity &amp; Trust</h3>
+</div>
+<div class="space-y-6">
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between">
+<div class="pr-4">
+<h4 class="font-label-md text-label-md text-on-surface">Mask Identity on Sensitive Posts</h4>
+<p class="font-body-sm text-body-md text-on-surface-variant mt-1 text-sm">Allows using an alias for delicate community help.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between">
+<div class="pr-4">
+<h4 class="font-label-md text-label-md text-on-surface">Show Verified Badge</h4>
+<p class="font-body-sm text-body-md text-on-surface-variant mt-1 text-sm">Control visibility of 'Verified Neighbor' status.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Status -->
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center justify-between border border-outline-variant/50">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Account Verification Level</p>
+<p class="font-headline-sm text-headline-md text-on-surface flex items-center gap-2">
+                                        Highly Trusted
+                                    </p>
+</div>
+<div class="bg-primary-container/30 p-2 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="verified">verified</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Location Privacy Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-stack-lg shadow-sm">
+<div class="flex items-center gap-3 mb-6 border-b border-outline-variant pb-4">
+<div class="p-2 bg-secondary-container text-on-secondary-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Location Privacy</h3>
+</div>
+<div class="space-y-6">
+<!-- Radio Group -->
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-3">Location Precision</h4>
+<div class="space-y-3">
+<label class="flex items-center p-3 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors">
+<input class="form-radio text-primary focus:ring-primary h-4 w-4" name="location" type="radio"/>
+<span class="ml-3 font-body-md text-body-md text-on-surface">Exact Address</span>
+</label>
+<label class="flex items-center p-3 border border-primary bg-primary-container/10 rounded-lg cursor-pointer">
+<input checked="" class="form-radio text-primary focus:ring-primary h-4 w-4" name="location" type="radio"/>
+<span class="ml-3 font-body-md text-body-md text-on-surface font-medium">Street Level</span>
+</label>
+<label class="flex items-center p-3 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors">
+<input class="form-radio text-primary focus:ring-primary h-4 w-4" name="location" type="radio"/>
+<span class="ml-3 font-body-md text-body-md text-on-surface">Neighborhood Area</span>
+</label>
+</div>
+</div>
+<!-- Toggle -->
+<div class="flex items-start justify-between pt-4 border-t border-outline-variant/50">
+<div class="pr-4">
+<h4 class="font-label-md text-label-md text-on-surface">Geofence Visibility</h4>
+<p class="font-body-sm text-body-md text-on-surface-variant mt-1 text-sm">Hide profile when outside my primary neighborhood radius.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-1">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Security & Access Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-stack-lg shadow-sm md:col-span-2 lg:col-span-1">
+<div class="flex items-center gap-3 mb-6 border-b border-outline-variant pb-4">
+<div class="p-2 bg-tertiary-container text-on-tertiary-container rounded-lg">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Security &amp; Access</h3>
+</div>
+<div class="space-y-6">
+<!-- 2FA Status -->
+<div class="flex items-center justify-between bg-surface-container-low p-4 rounded-lg border border-outline-variant/50">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Two-Factor Authentication</h4>
+<p class="font-body-sm text-body-md text-on-surface-variant mt-1 text-sm">Set to 'Enabled' via SMS</p>
+</div>
+<button class="px-4 py-2 border border-outline text-on-surface rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-colors">Manage</button>
+</div>
+<!-- Active Sessions -->
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-3">Active Sessions</h4>
+<ul class="space-y-3">
+<li class="flex items-center justify-between p-3 border border-outline-variant rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="laptop_mac">laptop_mac</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Chrome on Mac OS</p>
+<p class="font-body-sm text-label-sm text-on-surface-variant mt-0.5">Current session • Barasat, West Bengal</p>
+</div>
+</div>
+</li>
+<li class="flex items-center justify-between p-3 border border-outline-variant rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="smartphone">smartphone</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">LocalTrust iOS App</p>
+<p class="font-body-sm text-label-sm text-on-surface-variant mt-0.5">Active yesterday • Barasat, West Bengal</p>
+</div>
+</div>
+<button class="text-error font-label-sm text-label-sm hover:underline">Sign out</button>
+</li>
+</ul>
+</div>
+<!-- Password -->
+<div class="pt-2">
+<button class="w-full px-4 py-2.5 border border-primary text-primary rounded-full font-label-md text-label-md hover:bg-primary-container/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="key">key</span>
+                                    Change Password
+                                </button>
+</div>
+</div>
+</section>
+<!-- Data & Visibility Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-stack-lg shadow-sm md:col-span-2 lg:col-span-1">
+<div class="flex items-center gap-3 mb-6 border-b border-outline-variant pb-4">
+<div class="p-2 bg-surface-variant text-on-surface-variant rounded-lg">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Data &amp; Visibility</h3>
+</div>
+<div class="space-y-6 h-full flex flex-col justify-between">
+<div class="space-y-6">
+<!-- Toggle -->
+<div class="flex items-start justify-between">
+<div class="pr-4">
+<h4 class="font-label-md text-label-md text-on-surface">Search Engine Indexing</h4>
+<p class="font-body-sm text-body-md text-on-surface-variant mt-1 text-sm">Prevent profile from appearing in external search results (e.g., Google).</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-1">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Download Data -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg border border-outline-variant/50">
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Your Data</h4>
+<p class="font-body-sm text-body-md text-on-surface-variant mt-1 text-sm">Get a copy of everything you've shared.</p>
+</div>
+<button class="px-4 py-2 border border-outline text-on-surface rounded-full font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                                        Download
+                                    </button>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="pt-6 border-t border-error-container mt-auto">
+<button class="w-full text-left p-4 rounded-lg hover:bg-error-container/20 transition-colors group flex items-center justify-between">
+<div>
+<h4 class="font-label-md text-label-md text-error group-hover:text-error">Deactivate Account</h4>
+<p class="font-body-sm text-label-sm text-on-surface-variant mt-1">Temporarily hide your profile or permanently delete your data.</p>
+</div>
+<span class="material-symbols-outlined text-error" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

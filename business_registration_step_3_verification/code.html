@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Business Registration - Verification | LocalTrust</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "24px",
+                        "gutter": "16px",
+                        "stack-sm": "4px",
+                        "base": "8px",
+                        "stack-md": "12px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .drag-active {
+            border-color: #386663 !important; /* primary */
+            background-color: #d0e4e1 !important; /* on-primary-container */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background h-full font-body-md flex flex-col">
+<!-- Top Navigation (Suppressed for transactional flow, but keeping simplified header for branding) -->
+<header class="bg-surface-container-lowest border-b border-outline-variant py-stack-md px-container-margin w-full flex items-center justify-between shadow-sm sticky top-0 z-50">
+<div class="flex items-center gap-stack-sm text-primary font-headline-md font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+            LocalTrust
+        </div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-stack-sm font-label-md">
+<span class="material-symbols-outlined">close</span> Cancel
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-gutter md:px-container-margin py-stack-lg flex flex-col md:flex-row gap-stack-lg">
+<!-- Left Column: Form & Stepper -->
+<div class="flex-1 w-full max-w-2xl mx-auto md:mx-0 flex flex-col gap-stack-lg">
+<!-- Stepper -->
+<nav aria-label="Progress">
+<ol class="flex items-center" role="list">
+<li class="relative pr-8 sm:pr-20">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="h-0.5 w-full bg-primary"></div>
+</div>
+<div class="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-on-primary text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+<span class="sr-only">Step 1</span>
+</div>
+</li>
+<li class="relative pr-8 sm:pr-20">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="h-0.5 w-full bg-primary"></div>
+</div>
+<div class="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-on-primary text-sm" style="font-variation-settings: 'FILL' 1;">check</span>
+<span class="sr-only">Step 2</span>
+</div>
+</li>
+<li class="relative pr-8 sm:pr-20">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="h-0.5 w-full bg-surface-variant"></div>
+</div>
+<div aria-current="step" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-surface-container-lowest border-2 border-primary">
+<span aria-hidden="true" class="text-primary font-label-md">3</span>
+<span class="sr-only">Step 3</span>
+</div>
+</li>
+<li class="relative">
+<div class="relative flex h-8 w-8 items-center justify-center rounded-full bg-surface-container-lowest border-2 border-outline-variant">
+<span aria-hidden="true" class="text-on-surface-variant font-label-md">4</span>
+<span class="sr-only">Step 4</span>
+</div>
+</li>
+</ol>
+</nav>
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-on-background mb-stack-sm">Verify Your Business</h1>
+<p class="text-on-surface-variant font-body-lg">Upload official documents to earn your verified badge and build trust in the community.</p>
+</div>
+<!-- Upload Area -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-stack-lg shadow-sm">
+<h2 class="font-headline-md text-on-surface mb-stack-sm">Proof of Business</h2>
+<p class="text-on-surface-variant font-body-md mb-stack-lg">Please upload one of the following: Business License, Utility Bill (last 3 months), or a clear photo of your storefront.</p>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-stack-lg text-center cursor-pointer hover:border-primary hover:bg-surface-container transition-colors group" id="drop-zone">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary mb-stack-md transition-colors" style="font-variation-settings: 'FILL' 0;">cloud_upload</span>
+<p class="font-label-md text-on-surface mb-stack-sm">Click to upload or drag and drop</p>
+<p class="font-label-sm text-on-surface-variant">PNG, JPG, PDF up to 10MB</p>
+<input accept=".png,.jpg,.jpeg,.pdf" class="hidden" id="file-upload" type="file"/>
+</div>
+<!-- File List (Hidden by default, shown via JS) -->
+<ul class="mt-stack-md space-y-stack-sm hidden" id="file-list">
+<!-- Template item injected via JS -->
+</ul>
+</div>
+<!-- Tax ID Field -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-stack-lg shadow-sm">
+<h2 class="font-headline-md text-on-surface mb-stack-sm">Tax Information (Optional)</h2>
+<p class="text-on-surface-variant font-body-md mb-stack-lg">Providing your Tax ID helps expedite verification for commercial services.</p>
+<div class="relative">
+<label class="block font-label-md text-on-surface mb-stack-sm" for="tax-id">GST / Tax ID Number</label>
+<div class="relative rounded-md shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-outline-variant">badge</span>
+</div>
+<input class="block w-full rounded-md border-outline-variant pl-10 focus:border-primary focus:ring-primary sm:text-sm font-body-md h-12 bg-surface-container-lowest text-on-surface" id="tax-id" name="tax-id" placeholder="e.g. 19ABCDE1234F1Z5 (GSTIN / Trade License)" type="text"/>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-between pt-stack-md">
+<button class="font-label-md text-on-surface-variant hover:text-on-surface border border-outline-variant rounded-full px-stack-lg h-12 transition-colors" type="button">
+                    Back
+                </button>
+<button class="font-label-md text-on-primary bg-primary hover:bg-on-primary-fixed-variant rounded-full px-stack-lg h-12 flex items-center gap-stack-sm transition-colors shadow-sm" type="button">
+                    Submit for Verification <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right Column: Info Panel -->
+<div class="w-full md:w-[360px] flex-shrink-0 lg:w-[400px]">
+<div class="bg-surface-container-low rounded-xl p-stack-lg border border-outline-variant sticky top-24">
+<div class="flex items-center gap-stack-md mb-stack-md">
+<div class="bg-secondary-container rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<h3 class="font-headline-md text-on-surface">Why Verify?</h3>
+</div>
+<p class="font-body-md text-on-surface-variant mb-stack-lg">
+                    Verification ensures our community remains safe and trustworthy. Once verified, you unlock several benefits:
+                </p>
+<ul class="space-y-stack-md">
+<li class="flex items-start gap-stack-sm">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<div>
+<p class="font-label-md text-on-surface">Verified Badge</p>
+<p class="font-body-sm text-on-surface-variant">Display a trusted badge on your profile and listings.</p>
+</div>
+</li>
+<li class="flex items-start gap-stack-sm">
+<span class="material-symbols-outlined text-secondary mt-1">visibility</span>
+<div>
+<p class="font-label-md text-on-surface">Higher Visibility</p>
+<p class="font-body-sm text-on-surface-variant">Verified businesses appear higher in local search results.</p>
+</div>
+</li>
+<li class="flex items-start gap-stack-sm">
+<span class="material-symbols-outlined text-secondary mt-1">lock</span>
+<div>
+<p class="font-label-md text-on-surface">Secure Transactions</p>
+<p class="font-body-sm text-on-surface-variant">Enable seamless bookings and payments directly on the platform.</p>
+</div>
+</li>
+</ul>
+<div class="mt-stack-lg pt-stack-lg border-t border-outline-variant flex items-start gap-stack-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-outline">shield</span>
+<p class="font-label-sm">Your documents are encrypted and securely stored. We never share your tax information publicly.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Simplified for flow) -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant py-stack-md px-container-margin mt-auto text-center">
+<p class="font-label-sm text-on-surface-variant">© 2024 LocalTrust Community Platform. Secure Registration.</p>
+</footer>
+<script>
+        // Simple Drag and Drop functionality
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-upload');
+        const fileList = document.getElementById('file-list');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.add('drag-active');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, () => {
+                dropZone.classList.remove('drag-active');
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', handleDrop, false);
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', handleFiles);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles({ target: { files } });
+        }
+
+        function handleFiles(e) {
+            const files = [...e.target.files];
+            if(files.length > 0) {
+                fileList.classList.remove('hidden');
+                files.forEach(file => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-center justify-between p-stack-sm bg-surface rounded border border-outline-variant';
+                    li.innerHTML = `
+                        <div class="flex items-center gap-stack-sm overflow-hidden">
+                            <span class="material-symbols-outlined text-outline">description</span>
+                            <span class="font-label-sm text-on-surface truncate">${file.name}</span>
+                        </div>
+                        <button type="button" class="text-error hover:text-on-error-container" onclick="this.parentElement.remove(); if(document.getElementById('file-list').children.length === 0) document.getElementById('file-list').classList.add('hidden');">
+                            <span class="material-symbols-outlined text-sm">close</span>
+                        </button>
+                    `;
+                    fileList.appendChild(li);
+                });
+            }
+        }
+    </script>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

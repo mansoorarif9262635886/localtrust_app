@@ -1,0 +1,19 @@
+# Environment files (never commit real secrets)
+.env
+server/.env
+*.env
+.env.*
+!.env.example
+!server/.env.example
+
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Build & logs
+android/app/build/
+dist/
+build/
+npm-debug.log*
+.DS_Store
+Thumbs.db

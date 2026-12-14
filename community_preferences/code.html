@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Community Preferences - LocalTrust</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-margin": "24px",
+                    "base": "8px",
+                    "stack-sm": "4px",
+                    "gutter": "16px",
+                    "stack-md": "12px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Custom range slider styling */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #386663; /* primary */
+            cursor: pointer;
+            margin-top: -10px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #c0c8c7; /* outline-variant */
+            border-radius: 2px;
+        }
+        input[type=range]:focus::-webkit-slider-runnable-track {
+            background: #a2d2ce; /* primary-container */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex overflow-x-hidden">
+<!-- Shared Left Sidebar -->
+<aside id="lt-shared-sidebar" data-active="settings"></aside>
+<!-- Main Content Shell -->
+<div class="lt-shell-content bg-background">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest flex justify-between items-center w-full px-4 md:px-6 h-16 sticky top-0 z-30 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<button type="button" aria-label="Toggle menu" class="md:hidden text-primary hover:bg-surface-container p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary md:hidden">LocalTrust</h1>
+<span class="hidden md:inline text-label-md font-label-md text-on-surface-variant">Settings</span>
+</div>
+<div class="flex items-center gap-3 ml-auto">
+<button type="button" aria-label="notifications" class="text-on-surface-variant hover:bg-surface-container transition-colors p-2 rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button type="button" aria-label="verified_user" class="text-on-surface-variant hover:bg-surface-container transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</button>
+<img data-user-avatar="1" alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover md:hidden bg-surface-container-high" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='36' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow p-4 md:p-6 max-w-7xl mx-auto w-full flex flex-col gap-stack-lg relative pb-24 md:pb-8">
+<!-- Header -->
+<header class="mb-stack-sm">
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface mb-2">Community Preferences</h2>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-2xl">Customize your LocalTrust experience. Adjust your neighborhood boundaries, manage who can interact with you, and set localization options.</p>
+<!-- Settings Sub-Navigation Tabs -->
+<div class="flex items-center gap-2 mt-4 border-b border-outline-variant pb-3 overflow-x-auto">
+<a href="../account_settings/code.html" class="lt-filter-pill bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low text-decoration-none">
+<span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+<span>Account &amp; Profile Settings</span>
+</a>
+<a href="../community_preferences/code.html" class="lt-filter-pill bg-[#0f766e] text-white border border-[#0f766e] text-decoration-none">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Interaction &amp; Language Preferences</span>
+</a>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<!-- Left Column: Settings -->
+<div class="lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Neighborhood Radius Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 relative overflow-hidden group">
+<div class="flex items-center gap-3 mb-6 relative z-10">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="radar">radar</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Neighborhood Radius</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Define the physical boundary of your local feed.</p>
+</div>
+</div>
+<div class="relative z-10 mb-8 mt-4 px-2">
+<div class="flex justify-between text-label-sm font-label-sm text-outline mb-2">
+<span>1 km</span>
+<span class="font-bold text-primary">5 km</span>
+<span>10 km</span>
+</div>
+<input aria-label="Neighborhood Radius Slider" class="w-full appearance-none bg-transparent focus:outline-none" max="10" min="0.5" step="0.5" type="range" value="2.5"/>
+<div class="flex justify-center mt-4">
+<span class="bg-surface-container-high px-4 py-2 rounded-full text-label-md font-label-md text-on-surface-variant border border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="my_location" style="font-size: 18px;">my_location</span>
+                                Current: 5 km
+                            </span>
+</div>
+</div>
+<!-- Subtle Radar Grid Pattern inside card (Barasat, Kolkata) -->
+<div class="absolute inset-0 opacity-10 pointer-events-none z-0" style="background-image: radial-gradient(#0f766e 1px, transparent 1px); background-size: 20px 20px;"></div>
+</section>
+<!-- Interaction Preferences Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Interaction Preferences</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Manage who can message you and reply to your posts.</p>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<!-- Setting 1 -->
+<div class="flex items-start justify-between gap-4 p-4 rounded-lg bg-surface-container-low border border-transparent hover:border-outline-variant transition-colors">
+<div class="flex-grow">
+<h4 class="text-label-md font-label-md text-on-surface mb-1">Direct Messaging</h4>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm">Allow direct messages from other community members.</p>
+</div>
+<div class="mt-1">
+<select class="block w-full rounded-md border-outline-variant bg-surface-container-lowest text-on-surface shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 text-label-md font-label-md py-2 px-3 pr-8">
+<option>Verified Neighbors Only</option>
+<option>Anyone in Radius</option>
+<option>No One (Muted)</option>
+</select>
+</div>
+</div>
+<!-- Setting 2 -->
+<div class="flex items-start justify-between gap-4 p-4 rounded-lg bg-surface-container-low border border-transparent hover:border-outline-variant transition-colors">
+<div class="flex-grow">
+<h4 class="text-label-md font-label-md text-on-surface mb-1">Reply Karma Threshold</h4>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm">Minimum Karma score required for users to reply to your alerts.</p>
+</div>
+<div class="mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="stars">stars</span>
+<select class="block w-full rounded-md border-outline-variant bg-surface-container-lowest text-on-surface shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 text-label-md font-label-md py-2 px-3 pr-8">
+<option>100+ (Basic)</option>
+<option selected="">500+ (Established)</option>
+<option>1000+ (Trusted)</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- Language & Localization Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="translate">translate</span>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Language &amp; Localization</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Set preferences for automated translation of community posts.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-2">Primary Interface Language</label>
+<select class="block w-full rounded-md border-outline-variant bg-surface-container-lowest text-on-surface shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 text-label-md font-label-md py-2 px-3 pr-8">
+<option>English (India)</option>
+<option>বাংলা (Bengali)</option>
+<option>हिन्दी (Hindi)</option>
+</select>
+</div>
+<div class="flex items-end">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-outline-variant w-full hover:bg-surface-container-low transition-colors cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary h-5 w-5 bg-surface-container-lowest" type="checkbox"/>
+<span class="text-label-md font-label-md text-on-surface">Auto-translate Feed</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<div class="flex justify-end gap-4 mt-4">
+<button class="px-6 py-3 rounded-lg text-label-md font-label-md text-primary hover:bg-primary-container/20 transition-colors h-12">Cancel</button>
+<button class="px-6 py-3 rounded-lg text-label-md font-label-md bg-primary text-on-primary hover:opacity-90 transition-opacity h-12 shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+                        Save Preferences
+                    </button>
+</div>
+</div>
+<!-- Right Column: Info/Status Bento -->
+<div class="lg:col-span-4 flex flex-col gap-stack-lg">
+<!-- Trust Status Card -->
+<div class="bg-primary-fixed rounded-xl p-6 text-on-primary-fixed shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 -mt-4 -mr-4 opacity-20">
+<span class="material-symbols-outlined text-[100px]" data-icon="verified">verified</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="shield_person" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+<span class="text-label-sm font-label-sm font-bold uppercase tracking-wider text-primary">Account Status</span>
+</div>
+<h3 data-user-display-name="1" class="text-headline-md font-headline-md mb-2">Neighbor Account</h3>
+<p class="text-body-md font-body-md mb-4 text-on-primary-fixed-variant">Your identity is verified within Barasat, Kolkata. You have full access to neighborhood features and direct messaging.</p>
+<div class="w-full bg-primary-fixed-dim/30 rounded-full h-2 mb-2">
+<div class="bg-primary h-2 rounded-full" style="width: 65%"></div>
+</div>
+<p data-user-karma-label="1" class="text-label-sm font-label-sm text-right text-primary font-semibold">Karma: 0</p>
+</div>
+</div>
+<!-- Info Snippet -->
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant shadow-sm">
+<h4 class="text-label-md font-label-md text-on-surface flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-secondary" data-icon="info">info</span>
+                        Why set a radius?
+                    </h4>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm">
+                        Keeping your radius tight ensures you only see highly relevant alerts (like lost pets or immediate safety notices) from your actual neighbors, reducing noise and building closer community ties.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script src="../sidebar.js" defer></script>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

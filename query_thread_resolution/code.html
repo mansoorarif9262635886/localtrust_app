@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Query Thread - LocalTrust</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "12px",
+                    "base": "8px",
+                    "stack-lg": "24px",
+                    "gutter": "16px",
+                    "stack-sm": "4px",
+                    "container-margin": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+        .soft-shadow {
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface-container-lowest border-b border-outline-variant shadow-sm docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-container-margin py-base max-w-[1280px] mx-auto">
+<div class="flex items-center gap-gutter">
+<a class="flex items-center gap-base opacity-80 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Back to Feed</span>
+</a>
+</div>
+<!-- Contextual Actions -->
+<div class="flex items-center gap-gutter">
+<button class="bg-primary text-on-primary text-label-md font-label-md px-4 py-2 rounded-lg hover:bg-surface-tint transition-colors h-[48px] flex items-center justify-center min-w-[120px]">
+                    Post a Query
+                </button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors flex items-center justify-center w-10 h-10">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img data-user-avatar="1" alt="User profile avatar" class="w-full h-full object-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='36' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-gutter md:px-container-margin py-stack-lg grid grid-cols-1 md:grid-cols-12 gap-stack-lg">
+<!-- Thread Canvas (Cols 1-8) -->
+<div class="md:col-span-8 flex flex-col gap-stack-lg">
+<!-- Original Query Card -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl soft-shadow p-stack-lg flex flex-col gap-stack-md">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</div>
+<div>
+<div class="flex items-center gap-base">
+<h2 class="text-headline-md font-headline-md text-on-surface">Neighbor in Banamalipur, Barasat</h2>
+<span class="bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined filled text-[14px]">psychiatry</span>
+                                    Karma: 450
+                                </span>
+</div>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Posted 2 hours ago • Category: Medical</p>
+</div>
+</div>
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-[#ffdad6] text-[#ba1a1a] border border-[#ffdad6]">
+<span class="material-symbols-outlined filled">medical_services</span>
+</div>
+</div>
+<div class="py-base">
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-stack-sm">Recommendation for a reliable local pediatrician?</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant leading-relaxed">
+                        Hi neighbors! We just moved to the Banamalipur, Barasat area last month and are looking for a highly recommended pediatrician for our 3-year-old. We'd prefer someone who is patient, good with anxious toddlers, and ideally has a clinic that doesn't have exorbitant wait times. Any personal experiences or recommendations would be greatly appreciated!
+                    </p>
+</div>
+<div class="border-t border-outline-variant pt-stack-md flex justify-between items-center mt-auto">
+<div class="flex items-center gap-gutter text-on-surface-variant">
+<span class="flex items-center gap-1 text-label-md font-label-md"><span class="material-symbols-outlined text-[20px]">forum</span> 4 Replies</span>
+<span class="flex items-center gap-1 text-label-md font-label-md"><span class="material-symbols-outlined text-[20px]">visibility</span> 120 Views</span>
+</div>
+<button class="bg-primary text-on-primary text-label-md font-label-md px-4 py-2 rounded-lg hover:bg-surface-tint transition-colors h-[48px] flex items-center gap-2">
+<span class="material-symbols-outlined">check_circle</span>
+                        Mark as Resolved
+                    </button>
+</div>
+</article>
+<!-- Comments Section -->
+<section class="flex flex-col gap-stack-md">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-base">Neighbor Responses</h3>
+<!-- Helpful Solution (Best Answer) -->
+<div class="bg-primary-fixed border border-primary text-on-primary-fixed rounded-xl p-stack-md soft-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-primary text-on-primary text-label-sm font-label-sm px-3 py-1 rounded-bl-lg font-bold flex items-center gap-1">
+<span class="material-symbols-outlined filled text-[16px]">stars</span>
+                        Helpful Solution
+                    </div>
+<div class="flex items-start gap-stack-md mt-2">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border-2 border-primary">
+<img alt="Commenter Avatar" class="w-full h-full object-cover" data-alt="A bright, high-resolution portrait photo of a friendly, professional female pediatrician in her 40s wearing a white coat over a casual blue shirt. The background is a softly blurred, modern clinic setting illuminated by natural daylight. The overall tone is trustworthy, pristine, and light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR3V9nMxBwpEKcFVZieZBAyCN2WrKoxvbGsQqimY6IYMdEfJOiBUhJO1kVzh6jNMlcT3DRSW9dAkskBNR0uIscxV_prV_NzWc3ySjRnSLrstT0x06Wlb2iQ8uU_wMt7P-fvt9pCIbFm_yPlfWsFB-VFDUhOOP8psz4hR6tl0igsam49Lb0pnAlRCjg23wzA1EfVGhBdC-FZgwSUyB3L1pHd8relrB29V8mdjUkfH14SLKOtrZvTPlb"/>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-base mb-1">
+<span class="text-label-md font-label-md font-bold">Dr. Moumita Das</span>
+<span class="bg-primary text-on-primary text-label-sm font-label-sm px-2 py-0.5 rounded flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined filled text-[14px]">verified</span>
+                                    Trusted Local Hero
+                                </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface mb-2">
+                                Welcome to Banamalipur, Barasat! I highly recommend Barasat Child Care &amp; Clinic on Jessore Road. Dr. Ananya Chatterjee there is fantastic with toddlers—very calm demeanor and they have a dedicated "quiet room" in the waiting area which helps a lot with anxiety. Wait times are usually under 15 minutes if you book morning slots.
+                            </p>
+<div class="flex items-center gap-4 text-on-surface-variant text-label-sm font-label-sm">
+<span>1 hour ago</span>
+<button class="flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> 12 Helpful
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Standard Comment -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md soft-shadow">
+<div class="flex items-start gap-stack-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0 text-on-surface-variant font-bold">
+                            SK
+                        </div>
+<div class="flex-grow">
+<div class="flex items-center gap-base mb-1">
+<span class="text-label-md font-label-md font-bold text-on-surface">Suman K.</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm px-2 py-0.5 rounded-full flex items-center gap-1">
+                                    Karma: 1,120
+                                </span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mb-2">
+                                Seconding Barasat Child Care &amp; Clinic! We've been going there for 5 years. Just a heads up, they are closed on alternate Saturdays, so keep that in mind if you need weekend flexibility.
+                            </p>
+<div class="flex items-center gap-4 text-outline text-label-sm font-label-sm">
+<span>45 mins ago</span>
+<button class="flex items-center gap-1 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> 4 Helpful
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Editable Reply Composer -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 soft-shadow mt-2">
+<label class="block text-label-md font-label-md text-on-surface mb-2" for="resolution-reply-input">Add a Neighbor Reply</label>
+<textarea id="resolution-reply-input" rows="3" placeholder="Share a helpful recommendation or follow-up note..." class="w-full px-3.5 py-2.5 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none resize-y"></textarea>
+<div class="flex justify-end mt-3">
+<button type="button" class="px-5 h-10 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white font-label-md text-label-md transition-colors inline-flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">send</span>
+<span>Send Reply</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar (Cols 9-12) -->
+<aside class="md:col-span-4 hidden md:flex flex-col gap-stack-lg">
+<div class="bg-surface-container-low rounded-xl p-stack-md border border-outline-variant">
+<h4 class="text-label-md font-label-md text-on-surface mb-stack-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                    Community Guidelines
+                </h4>
+<p class="text-body-md font-body-md text-on-surface-variant mb-4">
+                    Remember to keep responses neighborly, factual, and respectful. Sharing personal medical details is done at your own discretion.
+                </p>
+<a class="text-primary text-label-md font-label-md hover:underline" href="#">Read Safety Guidelines</a>
+</div>
+</aside>
+</main>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

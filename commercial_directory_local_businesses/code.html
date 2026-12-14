@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Local Directory - Neighborhood Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "container-margin": "24px",
+                        "base": "8px",
+                        "stack-md": "12px",
+                        "stack-sm": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex overflow-x-hidden">
+<!-- Shared Left Sidebar -->
+<aside id="lt-shared-sidebar" data-active="directory"></aside>
+<!-- Main Shell Content -->
+<div class="lt-shell-content bg-surface">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-30 h-16">
+<div class="flex items-center justify-between w-full h-full px-4 md:px-6 max-w-[1280px] mx-auto gap-4">
+<div class="flex items-center gap-2 md:hidden shrink-0">
+<button class="p-2 text-primary hover:bg-surface-container rounded-lg" aria-label="Toggle menu">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-md font-headline-md text-primary font-bold">LocalTrust</span>
+</div>
+<div class="flex-1 max-w-md hidden md:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-full text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search businesses, services..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3 ml-auto shrink-0">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full relative" aria-label="Notifications">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="bg-[#0f766e] hover:bg-[#115e59] text-white text-label-md font-label-md px-4 h-10 rounded-lg transition-colors hidden sm:inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add_business</span>
+<span>+ Register Business</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full" aria-label="Profile">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-4 md:px-6 py-6 pb-24 md:pb-12 max-w-[1280px] mx-auto w-full">
+<!-- Mobile Search Bar (Visible only on mobile) -->
+<div class="md:hidden mb-5">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-full text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search businesses..." type="text"/>
+</div>
+</div>
+<div class="mb-5">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-1">Local Business Directory</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Supporting your verified neighborhood economy.</p>
+</div>
+<!-- Filter Chips -->
+<div class="flex items-center justify-between gap-3 mb-6">
+<div class="flex items-center gap-2 overflow-x-auto py-0.5 w-full hide-scrollbar">
+<button class="lt-filter-pill bg-[#0f766e] text-white border border-[#0f766e]">All</button>
+<button class="lt-filter-pill bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">Home Services</button>
+<button class="lt-filter-pill bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">Food &amp; Drink</button>
+<button class="lt-filter-pill bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">Retail</button>
+<button class="lt-filter-pill bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">Health</button>
+</div>
+</div>
+<!-- Business Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+<!-- Card 1: Barasat Home Plumbing & Sanitary -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between h-full group">
+<div class="relative h-48 w-full bg-surface-container-low">
+<div class="bg-cover bg-center w-full h-full" data-alt="A professional plumbing van parked outside a clean, modern suburban home. Bright daylight, clear skies. Indigo blue branding on the van. Clean and trustworthy aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4jsDh-gPZoEYVN_FT56VEztaDmhiaaM9rV86G-T1rPmPM47IITYiQ-GaKypkBjZchQKf9__dPrSfoNyJBrRJfCNuplZlw5XQw04BNWAKhWspo6KDFpeBiVfThUXCRH2W6XiiN6coPw2E8qFonrEYnLnO7HYKU70moVs8Afz8J8ifuNuMoysSBBguebrwu-2rWz5tRL6ruoxkEBgX88CBZ5BmIXKCUTDcD_hKnyb2PFNeZ_OqADB09')"></div>
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1 rounded-full font-label-sm text-label-sm font-bold border border-outline-variant flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+                        Verified
+                    </div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Barasat Home Plumbing & Sanitary</h2>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container filled">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.8</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md mb-4">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>1.2 km · Colony More, Barasat (700124)</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Emergency</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">24/7</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Licensed</span>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Visit charge starting at ₹250 · +91 98300 41256</p>
+<div class="flex gap-2">
+<button class="flex-1 border border-outline text-on-surface font-label-md text-label-md py-2.5 rounded-lg hover:bg-surface-container-low transition-colors text-center h-11 flex items-center justify-center">
+                                View Profile
+                            </button>
+<button class="flex-1 border border-primary/40 text-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-primary/5 transition-colors flex items-center justify-center gap-1.5 h-11">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                                Message
+                            </button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center justify-center gap-1.5 h-11">
+<span class="material-symbols-outlined text-[18px]">call</span>
+                                Call
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Nabapally Organic & Spice Co-op -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between h-full group">
+<div class="relative h-48 w-full bg-surface-container-low">
+<div class="bg-cover bg-center w-full h-full" data-alt="A cozy, modern local cafe interior with warm natural lighting, wooden tables, and green plants. Sunlight streaming through a large window. A barista pulling an espresso shot in the background. Clean, inviting, light-mode aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB7GBKpFzbUL8i49tJTV7TO9bgjs7R5Uv7IwTvOXgdM-fhq9zeaX6EKd7854_r8Z0G6SArPhHO72fmfrJ--0uToXtZVX5JA4VjB2dVgLae0WAHFa-EVMza4RBdOw3YO8PphjfU2jShQpqp3MNcG2-ildvkCRpolmQB9quE31_S780zGz2fbNvbRmR0jS3sKzO310g0OS2nLJj-_hQ6etQ_DNNoi44YVko_cd0sg0ar4t0xARQHwZuJ1')"></div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Nabapally Organic & Spice Co-op</h2>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container filled">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.5</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md mb-4">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>0.8 km · Banamalipur, Barasat (700124)</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Coffee</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Outdoor Seating</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Wi-Fi</span>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Open until 9 PM · Banamalipur, Barasat (700124)</p>
+<div class="flex gap-2">
+<button class="flex-1 border border-outline text-on-surface font-label-md text-label-md py-2.5 rounded-lg hover:bg-surface-container-low transition-colors text-center h-11 flex items-center justify-center">
+                                View Profile
+                            </button>
+<button class="flex-1 border border-primary/40 text-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-primary/5 transition-colors flex items-center justify-center gap-1.5 h-11">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                                Message
+                            </button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center justify-center gap-1.5 h-11">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+                                Directions
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Kazipara Electronics & AC Care -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between h-full group">
+<div class="relative h-48 w-full bg-surface-container-low">
+<div class="bg-cover bg-center w-full h-full" data-alt="A clean, highly organized electronics repair workbench. Bright task lighting illuminating tools and a disassembled smartphone. Professional, precise, modern tech aesthetic. White and slate color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDRKd-Do14SblcxXbgDuBnm1daOCxRl_fjDh9bUx9MLEIdY1Xs5uZCYESlrumgzG2zIB1Om28u9yCnTrGEww6meMGkGlO8KF5eZRF2-qOrCR0lQY2pKLbwYc-vVg3zPRGEf3-wAUVqT4zdABRSMfi3HenUyU5lSK6p9vY4DhUpTDTZPddL7hKs9bVM2lnZ_iuATl9SV8QDH5K-Aj00Be_47dopFOMt5D_jSZ1GirY0x8mlcgwF13e5F')"></div>
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1 rounded-full font-label-sm text-label-sm font-bold border border-outline-variant flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+                        Verified
+                    </div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Kazipara Electronics & AC Care</h2>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container filled">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.9</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md mb-4">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>1.6 km · Kazipara, Barasat (700124)</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Repairs</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Mobile</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Screen Fix</span>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Free Inspection · Starts ₹300 · Kazipara (700124)</p>
+<div class="flex gap-3">
+<button class="flex-1 border border-outline text-on-surface font-label-md text-label-md py-2.5 rounded-lg hover:bg-surface-container-low transition-colors text-center h-12 flex items-center justify-center">
+                                View Profile
+                            </button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center justify-center gap-2 h-12">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                                Message
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4: Barasat Seba Pharmacy & Diagnostics -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col justify-between h-full group">
+<div class="relative h-48 w-full bg-surface-container-low">
+<div class="bg-cover bg-center w-full h-full" data-alt="A bright, cheerful modern daycare playroom. Colorful educational toys neatly organized on light wood shelves. Soft natural light pouring in. A safe, nurturing, and professional environment. Clean, minimalist aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCpBzG0Cgign1MOU8KyXmVJIiaA4QbeZtTIltnY1AD7wPyuJidLo1qtFoJGC6pP7uce1MiqkCIh29LzBAgWgF0QDE9My-sNJGeA_jh9qFdQFsVt6YHfqHsJwl69_xAvgo1X5ab1LDP53DbwauNayo8MYD611_C3ySMM5fyRrzJXfojqgTUfUkRqvXTvJamFrnfar2mhdWz3q4V8GTACWccbIMZklKxKNV9qwJxunhCbpBAKO8re3njX')"></div>
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1 rounded-full font-label-sm text-label-sm font-bold border border-outline-variant flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+                        Verified
+                    </div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Barasat Seba Pharmacy & Diagnostics</h2>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container filled">star</span>
+<span class="font-label-md text-label-md text-on-surface">5.0</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-md text-body-md mb-4">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span>1.1 km · Champadali More, Barasat (700124)</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">24x7 Pharmacy</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Home Sample</span>
+<span class="bg-surface-container px-2 py-1 rounded font-label-sm text-label-sm text-on-surface-variant">Safe</span>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">24x7 Delivery · Champadali More, Barasat (700124)</p>
+<div class="flex gap-2">
+<button class="flex-1 border border-outline text-on-surface font-label-md text-label-md py-2.5 rounded-lg hover:bg-surface-container-low transition-colors text-center h-11 flex items-center justify-center">
+                                View Profile
+                            </button>
+<button class="flex-1 border border-primary/40 text-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-primary/5 transition-colors flex items-center justify-center gap-1.5 h-11">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                                Message
+                            </button>
+<button class="flex-1 bg-primary text-on-primary font-label-md text-label-md py-2.5 rounded-lg hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center justify-center gap-1.5 h-11">
+<span class="material-symbols-outlined text-[18px]">call</span>
+                                Call
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar -->
+<nav class="bg-surface dark:bg-surface font-label-sm text-label-sm-mobile shadow-lg docked full-width bottom-0 md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center py-2 bg-surface tap-highlight-transparent">
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-16 h-14 rounded-xl active:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dynamic_feed">dynamic_feed</span>
+<span class="truncate w-full text-center">Feed</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 w-16 h-14 rounded-xl active:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined mb-1 filled" data-icon="storefront">storefront</span>
+<span class="truncate w-full text-center font-bold">Directory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-16 h-14 rounded-xl active:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="map">map</span>
+<span class="truncate w-full text-center">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant w-16 h-14 rounded-xl active:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="truncate w-full text-center">Profile</span>
+</a>
+</nav>
+<script src="../sidebar.js" defer></script>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

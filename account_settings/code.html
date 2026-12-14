@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Account Settings - LocalTrust</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-margin": "24px",
+                      "base": "8px",
+                      "stack-sm": "4px",
+                      "gutter": "16px",
+                      "stack-md": "12px",
+                      "stack-lg": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background h-full font-body-md overflow-x-hidden flex">
+<!-- Shared Left Sidebar -->
+<aside id="lt-shared-sidebar" data-active="settings"></aside>
+<!-- Main Content Area -->
+<div class="lt-shell-content bg-background">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest flex justify-between items-center w-full px-4 md:px-6 h-16 sticky top-0 z-30 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<button type="button" aria-label="Toggle menu" class="md:hidden text-primary hover:bg-surface-container p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="text-headline-md font-headline-md font-bold text-primary md:hidden">LocalTrust</div>
+<span class="hidden md:inline text-label-md font-label-md text-on-surface-variant">Settings</span>
+</div>
+<div class="flex items-center gap-3 ml-auto">
+<button type="button" aria-label="Notifications" class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button type="button" aria-label="Verified status" class="text-on-surface-variant hover:bg-surface-container p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</button>
+<img data-user-avatar="1" alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover md:hidden bg-surface-container-high" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='36' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-4 md:p-6 max-w-7xl mx-auto w-full">
+<div class="mb-stack-lg">
+<h1 class="text-headline-lg font-headline-lg text-on-surface md:text-headline-lg hidden md:block">Account Settings</h1>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface md:hidden">Account Settings</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-stack-sm">Manage your personal information, profile customization, and community visibility.</p>
+<!-- Settings Sub-Navigation Tabs -->
+<div class="flex items-center gap-2 mt-4 border-b border-outline-variant pb-3 overflow-x-auto">
+<a href="../account_settings/code.html" class="lt-filter-pill bg-[#0f766e] text-white border border-[#0f766e] text-decoration-none">
+<span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+<span>Account &amp; Profile Settings</span>
+</a>
+<a href="../community_preferences/code.html" class="lt-filter-pill bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low text-decoration-none">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Interaction &amp; Language Preferences</span>
+</a>
+</div>
+</div>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Forms -->
+<div class="lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Personal Information Section -->
+<section class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+                            Personal Information
+                        </h2>
+<form id="lt-account-form" class="flex flex-col gap-stack-md">
+<div class="flex flex-col md:flex-row gap-gutter w-full">
+<div class="flex-1">
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-stack-sm" for="acc-first">First Name</label>
+<input id="acc-first" data-profile-field="firstName" class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none text-on-surface" type="text" value="" placeholder="Enter your first name"/>
+</div>
+<div class="flex-1">
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-stack-sm" for="acc-last">Last Name</label>
+<input id="acc-last" data-profile-field="lastName" class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none text-on-surface" type="text" value="" placeholder="Enter your last name"/>
+</div>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-stack-sm" for="acc-email">Email Address</label>
+<input id="acc-email" data-profile-field="email" class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none text-on-surface" type="email" value="" placeholder="you@localtrust.in"/>
+</div>
+<div class="flex flex-col md:flex-row gap-gutter w-full">
+<div class="flex-1">
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-stack-sm" for="acc-area">Home Neighborhood / Area (Barasat)</label>
+<input id="acc-area" data-profile-field="approximateArea" list="acc-barasat-areas" class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none text-on-surface" type="text" value="" placeholder="e.g., Kazipara, Barasat"/>
+<datalist id="acc-barasat-areas">
+<option value="Kazipara, Barasat"></option>
+<option value="Colony More, Barasat"></option>
+<option value="Nandagarh, Barasat"></option>
+<option value="Banamalipur, Barasat"></option>
+<option value="Ramkrishnapur, Barasat"></option>
+<option value="Madhyamgram, Kolkata"></option>
+<option value="Salt Lake Sector V, Kolkata"></option>
+</datalist>
+</div>
+<div class="flex-1">
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-stack-sm" for="acc-radius">Default Geo-Fence Radius</label>
+<select id="acc-radius" data-profile-field="defaultRadiusKm" class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none text-on-surface">
+<option value="1">1 km</option>
+<option value="5" selected>5 km</option>
+<option value="10">10 km</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-stack-sm" for="acc-phone">Phone Number</label>
+<input id="acc-phone" data-profile-field="phone" class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-body-md font-body-md focus:border-primary focus:ring-1 focus:ring-primary transition-all outline-none text-on-surface" type="tel" value="" placeholder="Add your phone number (e.g., +91 98XXX XXXXX)"/>
+</div>
+<div class="mt-stack-sm flex items-center justify-between gap-3">
+<button type="button" data-detect-profile-loc="1" class="text-primary font-label-md text-label-md hover:underline inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">my_location</span> Detect My Location
+</button>
+<button data-save-profile-btn="1" class="bg-[#0f766e] hover:bg-[#115e59] text-white px-6 py-3 rounded-lg font-label-md text-label-md transition-colors shadow-sm" type="submit">Save Changes</button>
+</div>
+</form>
+</section>
+<!-- Profile Customization Section -->
+<section class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="edit">edit</span>
+                            Profile Customization
+                        </h2>
+<div class="flex flex-col gap-stack-md">
+<!-- Avatar Upload -->
+<div class="flex items-center gap-stack-lg p-stack-md bg-surface-container-low rounded-lg border border-outline-variant border-dashed">
+<div id="acc-avatar-dropzone" class="relative group cursor-pointer" title="Click to upload profile picture">
+<img id="acc-avatar-preview" data-user-avatar="1" alt="Profile picture preview" class="w-20 h-20 rounded-full object-cover border-2 border-surface bg-surface-container-high" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23d0e4e1'/%3E%3Ccircle cx='48' cy='36' r='16' fill='%23386663'/%3E%3Cpath d='M20 84c4-16 16-24 28-24s24 8 28 24' fill='%23386663'/%3E%3C/svg%3E"/>
+<div class="absolute inset-0 bg-on-background/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-primary" data-icon="photo_camera">photo_camera</span>
+</div>
+</div>
+<div class="flex-1">
+<h3 class="text-label-md font-label-md text-on-surface">Profile Picture</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant mt-1 mb-2">JPG, GIF or PNG. Max size of 5MB.</p>
+<input id="acc-avatar-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="hidden"/>
+<button id="acc-upload-avatar-btn" type="button" class="text-primary font-label-md text-label-md hover:underline">Upload New Picture</button>
+<p id="acc-avatar-status" class="text-label-sm font-label-sm text-on-surface-variant mt-1"></p>
+</div>
+</div>
+<!-- Bio Input -->
+<div>
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-stack-sm" for="acc-bio">About Me (Bio)</label>
+<textarea id="acc-bio" data-profile-field="bio" maxlength="250" class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-body-md font-body-md focus:border-tertiary focus:ring-1 focus:ring-tertiary transition-all outline-none text-on-surface resize-y" placeholder="Tell your neighbors a little about yourself..." rows="4"></textarea>
+<div class="flex justify-between mt-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Visible to verified neighbors.</span>
+<span id="acc-bio-counter" class="text-label-sm font-label-sm text-on-surface-variant">0/250</span>
+</div>
+</div>
+<div class="mt-stack-sm flex justify-end">
+<button data-save-profile-btn="1" class="bg-[#0f766e] hover:bg-[#115e59] text-white px-6 py-3 rounded-lg font-label-md text-label-md transition-colors shadow-sm" type="button">Save Changes</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Visibility Preview & Preferences -->
+<div class="lg:col-span-4 flex flex-col gap-stack-lg">
+<!-- Visibility Preview Card (Glassmorphism inspired, but tailored to brand) -->
+<section class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-stack-md pb-stack-sm border-b border-outline-variant/50">
+<h2 class="text-headline-md font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="visibility">visibility</span>
+                                Public View
+                            </h2>
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container rounded-full text-label-sm font-label-sm">Preview</span>
+</div>
+<!-- The Preview Card -->
+<div class="bg-surface-container-low rounded-lg p-stack-md border border-outline-variant flex flex-col items-center text-center mt-stack-sm relative">
+<!-- Trusted Badge -->
+<div class="absolute top-3 right-3 bg-primary-container text-on-primary-container rounded-full p-1 shadow-sm flex items-center justify-center" title="Verified Neighbor">
+<span class="material-symbols-outlined text-[16px]" data-icon="verified">verified</span>
+</div>
+<img id="preview-avatar" data-user-avatar="1" alt="Public profile preview avatar" class="w-24 h-24 rounded-full object-cover border-4 border-surface shadow-sm mb-stack-md bg-surface-container-high" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23d0e4e1'/%3E%3Ccircle cx='48' cy='36' r='16' fill='%23386663'/%3E%3Cpath d='M20 84c4-16 16-24 28-24s24 8 28 24' fill='%23386663'/%3E%3C/svg%3E"/>
+<h3 id="preview-name" class="text-headline-md font-headline-md text-on-surface">Neighbor</h3>
+<p class="text-label-md font-label-md text-on-surface-variant flex items-center justify-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+<span id="preview-area">Set your locality</span>
+</p>
+<div id="preview-bio" class="mt-stack-md text-body-md font-body-md text-on-surface-variant italic px-4"></div>
+<div class="mt-stack-lg flex gap-stack-sm w-full">
+<div class="flex-1 bg-surface-container-highest rounded p-2 border border-outline-variant/30">
+<div class="text-label-sm font-label-sm text-on-surface-variant">Karma</div>
+<div id="preview-karma" class="text-label-md font-label-md text-primary font-bold">0</div>
+</div>
+<div class="flex-1 bg-surface-container-highest rounded p-2 border border-outline-variant/30">
+<div class="text-label-sm font-label-sm text-on-surface-variant">Joined</div>
+<div id="preview-joined" class="text-label-md font-label-md text-on-surface">—</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Preferences -->
+<section class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-outline" data-icon="tune">tune</span>
+                            Privacy Toggles
+                        </h2>
+<div class="flex flex-col gap-stack-md">
+<!-- Toggle 1 -->
+<label class="flex items-center justify-between cursor-pointer group">
+<div>
+<div class="text-label-md font-label-md text-on-surface">Show exact location</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-1">Neighbors see your precise map pin.</div>
+</div>
+<div class="relative">
+<input id="acc-toggle-exact-loc" data-profile-toggle="showExactLocation" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</label>
+<!-- Toggle 2 -->
+<label class="flex items-center justify-between cursor-pointer group pt-stack-md border-t border-outline-variant/50">
+<div>
+<div class="text-label-md font-label-md text-on-surface">Allow Direct Messages</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant mt-1">Verified neighbors can contact you.</div>
+</div>
+<div class="relative">
+<input id="acc-toggle-dm" data-profile-toggle="allowDirectMessages" checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</label>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script src="../sidebar.js" defer></script>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

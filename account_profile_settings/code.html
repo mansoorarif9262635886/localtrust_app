@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Profile - LocalTrust</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with custom config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-low": "#f3f4f3",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#a0d0cc",
+                        "primary": "#386663",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary-fixed-variant": "#394a48",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191c1c",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#00201f",
+                        "surface-tint": "#386663",
+                        "primary-container": "#a2d2ce",
+                        "on-tertiary-fixed-variant": "#663c2c",
+                        "surface-dim": "#d9dada",
+                        "tertiary-container": "#f8bba6",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#404847",
+                        "surface-container-high": "#e7e8e8",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#edeeee",
+                        "on-tertiary-fixed": "#321206",
+                        "secondary-fixed-dim": "#b7cac8",
+                        "tertiary": "#815342",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#506260",
+                        "outline-variant": "#c0c8c7",
+                        "on-tertiary-container": "#764939",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#a0d0cc",
+                        "primary-fixed": "#bbece8",
+                        "inverse-on-surface": "#f0f1f0",
+                        "secondary-fixed": "#d3e6e4",
+                        "background": "#f9f9f9",
+                        "surface-variant": "#e2e3e2",
+                        "on-secondary-container": "#546664",
+                        "on-secondary-fixed": "#0d1e1d",
+                        "surface-container-highest": "#e2e3e2",
+                        "inverse-surface": "#2e3131",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9f9",
+                        "on-primary-fixed-variant": "#1e4e4c",
+                        "tertiary-fixed-dim": "#f5b9a4",
+                        "on-surface": "#191c1c",
+                        "secondary-container": "#d0e4e1",
+                        "on-primary-container": "#2d5b59",
+                        "outline": "#707978"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "base": "8px",
+                        "container-margin": "24px",
+                        "stack-md": "12px",
+                        "stack-sm": "4px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- Mobile Top Navigation (Visible only on md:hidden) -->
+<header class="md:hidden bg-surface flex items-center justify-between px-container-margin h-16 w-full fixed top-0 z-50 border-b border-outline-variant">
+<div class="font-headline-md text-headline-md text-primary">LocalTrust</div>
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-2xl">notifications</span>
+<span class="material-symbols-outlined text-primary text-2xl">mail</span>
+<div class="h-8 w-8 rounded-full bg-surface-container-high overflow-hidden">
+<img data-user-avatar="1" alt="User profile photo" class="w-full h-full object-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23d0e4e1'/%3E%3Ccircle cx='48' cy='36' r='16' fill='%23386663'/%3E%3Cpath d='M20 84c4-16 16-24 28-24s24 8 28 24' fill='%23386663'/%3E%3C/svg%3E"/>
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation (Visible only on hidden md:flex) -->
+<aside class="hidden md:flex flex-col h-screen w-60 fixed left-0 top-0 bg-surface-container-low shadow-sm p-gutter gap-stack-md z-40">
+<div class="flex items-center gap-stack-md mb-stack-lg mt-stack-md">
+<div class="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container">maps_home_work</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary leading-tight">LocalTrust</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Your Neighborhood Tool</p>
+</div>
+</div>
+<nav class="flex flex-col gap-base flex-1">
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-high rounded-lg px-4 py-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home Feed</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-high rounded-lg px-4 py-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="font-label-md text-label-md">Services</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-high hover:bg-surface-container-high rounded-lg px-4 py-3 active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-md text-label-md">Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="text-label-md font-label-md">Tool Library</span>
+</a>
+<!-- Active Profile Tab (Semantic Intent for "My Profile") -->
+<a class="flex items-center gap-base bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mt-auto mb-stack-md" href="#">
+<span class="material-symbols-outlined icon-filled">person</span>
+<span class="font-label-md text-label-md">My Profile</span>
+</a>
+</nav>
+<button class="w-full h-12 bg-primary text-on-primary rounded-lg font-label-md text-label-md shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-base active:scale-95">
+<span class="material-symbols-outlined text-lg">volunteer_activism</span>
+            Offer Help
+        </button>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-60 pt-16 md:pt-0 min-h-screen pb-24 md:pb-0">
+<div class="max-w-7xl mx-auto px-container-margin py-stack-lg md:py-8 lg:py-12">
+<header class="mb-8 lg:mb-12">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-2">Account Settings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your profile, preferences, and community footprint.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<!-- Left Column (Overview & Badges) -->
+<div class="lg:col-span-4 flex flex-col gap-stack-lg">
+<!-- Profile Overview Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6 flex flex-col items-center text-center">
+<div class="relative mb-4">
+<div class="w-24 h-24 rounded-full bg-surface-container overflow-hidden border-4 border-surface-container-lowest shadow-sm">
+<img data-user-avatar="1" alt="Profile photo" class="w-full h-full object-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23d0e4e1'/%3E%3Ccircle cx='48' cy='36' r='16' fill='%23386663'/%3E%3Cpath d='M20 84c4-16 16-24 28-24s24 8 28 24' fill='%23386663'/%3E%3C/svg%3E"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-on-primary rounded-full p-1 shadow-sm border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-sm">edit</span>
+</div>
+</div>
+<h3 data-user-display-name="1" class="font-headline-md text-headline-md text-on-surface mb-1">Neighbor</h3>
+<div class="flex items-center gap-1 text-primary mb-4 bg-primary-container bg-opacity-30 px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm icon-filled">verified</span>
+<span class="font-label-sm text-label-sm font-semibold">Verified Neighbor</span>
+</div>
+<div class="w-full mt-2">
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Karma Points</span>
+<span id="preview-karma" class="font-label-md text-label-md text-primary font-bold">0</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2 text-left text-[11px]">250 pts to Community Leader</p>
+</div>
+</div>
+<!-- Badges & Achievements Bento -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Badges</h3>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-secondary-container bg-opacity-50 rounded-lg p-3 flex flex-col items-center text-center border border-secondary-container">
+<span class="material-symbols-outlined text-secondary text-3xl mb-2">medical_services</span>
+<span class="font-label-sm text-label-sm text-on-secondary-container">First Responder</span>
+</div>
+<div class="bg-tertiary-container bg-opacity-50 rounded-lg p-3 flex flex-col items-center text-center border border-tertiary-container">
+<span class="material-symbols-outlined text-tertiary text-3xl mb-2">workspace_premium</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-container">Top Helper</span>
+</div>
+<div class="bg-primary-container bg-opacity-50 rounded-lg p-3 flex flex-col items-center text-center border border-primary-container col-span-2">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">handshake</span>
+<span class="font-label-sm text-label-sm text-on-primary-container">Verified Neighbor</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Details, Privacy, Activity) -->
+<div class="lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Account Details (Editable Form) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center gap-3">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">manage_accounts</span>
+                                Account Details
+                            </h3>
+<button type="button" data-detect-profile-loc="1" class="text-primary font-label-sm text-[13px] font-semibold hover:underline inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">my_location</span> Detect Location
+</button>
+</div>
+<form id="lt-profile-form" class="p-6 flex flex-col gap-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="prof-name">Full Name</label>
+<input id="prof-name" data-profile-field="name" type="text" value="" placeholder="Enter your full name" class="px-3.5 h-11 border border-outline-variant rounded-lg bg-surface-container-low text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="prof-email">Email Address</label>
+<input id="prof-email" data-profile-field="email" type="email" value="" placeholder="you@localtrust.in" class="px-3.5 h-11 border border-outline-variant rounded-lg bg-surface-container-low text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="prof-area">Home Neighborhood / Area (Barasat)</label>
+<input id="prof-area" data-profile-field="approximateArea" type="text" list="prof-barasat-areas" value="" placeholder="e.g., Kazipara, Barasat" class="px-3.5 h-11 border border-outline-variant rounded-lg bg-surface-container-low text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+<datalist id="prof-barasat-areas">
+<option value="Kazipara, Barasat"></option>
+<option value="Colony More, Barasat"></option>
+<option value="Nandagarh, Barasat"></option>
+<option value="Banamalipur, Barasat"></option>
+<option value="Ramkrishnapur, Barasat"></option>
+<option value="Madhyamgram, Kolkata"></option>
+<option value="Salt Lake Sector V, Kolkata"></option>
+</datalist>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="prof-phone">Phone Number</label>
+<input id="prof-phone" data-profile-field="phone" type="tel" value="" placeholder="Add your phone number (e.g., +91 98XXX XXXXX)" class="px-3.5 h-11 border border-outline-variant rounded-lg bg-surface-container-low text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="prof-radius">Default Geo-Fence Radius</label>
+<select id="prof-radius" data-profile-field="defaultRadiusKm" class="px-3.5 h-11 border border-outline-variant rounded-lg bg-surface-container-low text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none">
+<option value="1">1 km (Immediate Block)</option>
+<option value="5" selected>5 km (Barasat Neighborhood)</option>
+<option value="10">10 km (Extended North 24 Parganas)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="prof-bio">Short Bio</label>
+<input id="prof-bio" data-profile-field="bio" type="text" maxlength="250" value="" placeholder="Tell neighbors how you can help..." class="px-3.5 h-11 border border-outline-variant rounded-lg bg-surface-container-low text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/60">
+<p class="text-[12px] text-on-surface-variant">Phone and exact GPS stay hidden; only your name &amp; approximate area appear publicly.</p>
+<button type="submit" data-save-profile-btn="1" class="px-5 h-10 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white font-label-md text-label-md transition-colors shadow-sm shrink-0">Save Changes</button>
+</div>
+</form>
+</section>
+<!-- Privacy & Trust Settings -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">shield_lock</span>
+                                Privacy &amp; Trust
+                            </h3>
+</div>
+<div class="p-6 flex flex-col gap-stack-md divide-y divide-outline-variant">
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between py-3 pt-0">
+<div class="flex-1 pr-4">
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Mask identity on sensitive posts</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal">Use an alias when asking for delicate community help.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between py-3">
+<div class="flex-1 pr-4">
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Hide exact location by default</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal">Show only approximate neighborhood area to non-verified users.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Toggle 3 -->
+<div class="flex items-center justify-between py-3 pb-0">
+<div class="flex-1 pr-4">
+<h4 class="font-label-md text-label-md text-on-surface mb-1">Dual-consent for contact sharing</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant font-normal">Require approval before anyone can see your phone number.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Activity History -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">history</span>
+                                My Queries
+                            </h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="p-0">
+<!-- Query Item 1 -->
+<div class="p-4 border-b border-outline-variant hover:bg-surface-bright transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container">Service</span>
+<span class="text-xs text-on-surface-variant">2 days ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Need help moving a heavy bookshelf to the 2nd floor.</p>
+</div>
+<div class="flex items-center gap-1 text-primary shrink-0">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="font-label-sm text-label-sm">Resolved</span>
+</div>
+</div>
+<!-- Query Item 2 -->
+<div class="p-4 hover:bg-surface-bright transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-tertiary-container text-on-tertiary-container">Alert</span>
+<span class="text-xs text-on-surface-variant">1 week ago</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Lost golden retriever near Colony More / Nabapally Park, Barasat.</p>
+</div>
+<div class="flex items-center gap-1 text-secondary shrink-0">
+<span class="material-symbols-outlined text-sm">pending</span>
+<span class="font-label-sm text-label-sm">Active</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Visible only on md:hidden) -->
+<nav class="md:hidden fixed bottom-0 w-full h-16 bg-surface-container-lowest border-t border-outline-variant flex items-center justify-around z-50 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">build</span>
+<span class="text-[10px] font-medium">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary" href="#">
+<span class="material-symbols-outlined mb-1 icon-filled bg-primary-container text-on-primary-container px-4 rounded-full py-0.5">person</span>
+<span class="text-[10px] font-medium font-bold mt-0.5">Profile</span>
+</a>
+</nav>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

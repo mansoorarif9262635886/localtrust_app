@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Community Thread - Neighborly</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+          "primary": "#386663",
+          "surface-tint": "#2d5b59",
+          "on-primary": "#ffffff",
+          "primary-container": "#a2d2ce",
+          "on-primary-container": "#1e4e4c",
+          "primary-fixed": "#bbece8",
+          "primary-fixed-dim": "#a0d0cc",
+          "on-primary-fixed": "#00201f",
+          "on-primary-fixed-variant": "#1e4e4c",
+          "inverse-primary": "#a0d0cc",
+          "secondary": "#506260",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#d0e4e1",
+          "on-secondary-container": "#2d5b59",
+          "secondary-fixed": "#d3e6e4",
+          "secondary-fixed-dim": "#b7cac8",
+          "on-secondary-fixed": "#0d1e1d",
+          "on-secondary-fixed-variant": "#394a48",
+          "tertiary": "#815342",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#f8bba6",
+          "on-tertiary-container": "#764939",
+          "tertiary-fixed": "#ffdbcf",
+          "tertiary-fixed-dim": "#f5b9a4",
+          "on-tertiary-fixed": "#321206",
+          "on-tertiary-fixed-variant": "#663c2c",
+          "error": "#ba1a1a",
+          "on-error": "#ffffff",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "background": "#f9f9f9",
+          "on-background": "#191c1c",
+          "surface": "#f9f9f9",
+          "surface-bright": "#f9f9f9",
+          "surface-dim": "#d9dada",
+          "surface-variant": "#e2e3e2",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f3f4f3",
+          "surface-container": "#edeeee",
+          "surface-container-high": "#e7e8e8",
+          "surface-container-highest": "#e2e3e2",
+          "on-surface": "#191c1c",
+          "on-surface-variant": "#404847",
+          "inverse-surface": "#2e3131",
+          "inverse-on-surface": "#f0f1f0",
+          "outline": "#707978",
+          "outline-variant": "#c0c8c7"
+},
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "24px",
+                        "stack-sm": "4px",
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "stack-md": "12px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex overflow-x-hidden">
+<!-- Shared Left Sidebar -->
+<aside id="lt-shared-sidebar" data-active="home"></aside>
+<!-- Main Content Shell -->
+<div class="lt-shell-content bg-background">
+<!-- TopAppBar -->
+<header class="top-0 sticky z-30 border-b border-outline-variant flex justify-between items-center h-16 px-4 md:px-6 w-full bg-surface-container-lowest/95 backdrop-blur-sm">
+<div class="flex items-center gap-3 w-full max-w-2xl">
+<!-- Mobile Menu Toggle -->
+<button type="button" aria-label="Open menu" class="md:hidden text-primary hover:bg-surface-container transition-colors p-2 -ml-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="text-headline-md font-headline-md font-bold text-primary md:hidden">LocalTrust</div>
+<!-- Search Bar -->
+<div class="relative w-full max-w-md flex-grow group focus-within:ring-2 focus-within:ring-primary rounded-full transition-shadow duration-200">
+<span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant">
+<span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+</span>
+<input aria-label="Search" class="w-full bg-surface-container-low border border-outline-variant text-on-surface rounded-full py-2 pl-10 pr-4 text-body-md font-body-md focus:border-primary focus:ring-0 focus:outline-none transition-colors" placeholder="Search neighbors, services, discussions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2 ml-3 shrink-0">
+<button type="button" aria-label="notifications" class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button type="button" aria-label="account_circle" class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-6 pb-24 md:pb-8 flex-1">
+<div class="max-w-4xl mx-auto px-4 md:px-container-margin w-full flex flex-col gap-stack-lg">
+<!-- Breadcrumb / Back Navigation -->
+<nav aria-label="Breadcrumb" class="flex items-center text-on-surface-variant text-label-sm font-label-sm gap-2">
+<a class="hover:text-primary transition-colors flex items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                    Back to Community
+                </a>
+<span>/</span>
+<span id="thread-breadcrumb-cat" class="text-on-surface">Neighborhood Query</span>
+</nav>
+<!-- Original Query Thread Top -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 md:p-8 shadow-sm flex flex-col gap-6 relative overflow-hidden">
+<!-- Subtle background accent for top thread -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary-container"></div>
+<header class="flex justify-between items-start gap-4 flex-wrap sm:flex-nowrap">
+<div class="flex items-start gap-4">
+<img id="thread-author-avatar" alt="Author avatar" class="w-12 h-12 rounded-full object-cover border border-outline-variant bg-surface-container-high" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='36' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2 flex-wrap">
+<span id="thread-author-name" class="font-label-md text-label-md text-on-surface font-semibold">Loading author...</span>
+<span id="thread-author-karma" class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-[11px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified</span>
+                                    Verified Neighbor
+                                </span>
+</div>
+<div class="flex items-center gap-3 text-label-sm font-label-sm text-on-surface-variant mt-1 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> <span id="thread-time">Just now</span></span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> <span id="thread-location">Barasat, Kolkata</span></span>
+</div>
+</div>
+</div>
+<!-- Category & Urgent Badges -->
+<div class="flex items-center gap-2 shrink-0 flex-wrap">
+<span id="thread-urgent-badge" class="hidden bg-[#ffdad6] text-[#93000a] px-2.5 py-1 rounded-full text-label-sm font-label-sm font-bold items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> Urgent
+</span>
+<div id="thread-category-badge" class="bg-surface-container-low border border-outline-variant text-on-surface-variant px-3 py-1 rounded-full text-label-sm font-label-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">forum</span>
+<span id="thread-category-text">General</span>
+</div>
+</div>
+</header>
+<div class="flex flex-col gap-3 pl-0 sm:pl-16">
+<h1 id="thread-title" class="text-headline-lg font-headline-lg text-on-surface">Loading query...</h1>
+<div id="thread-meta-chips" class="hidden flex-wrap gap-2"></div>
+<p id="thread-description" class="text-body-lg font-body-lg text-on-surface-variant leading-relaxed"></p>
+</div>
+<footer class="flex items-center justify-between flex-wrap gap-3 mt-2 pl-0 sm:pl-16 pt-4 border-t border-surface-container-highest">
+<div class="flex items-center gap-3">
+<button type="button" class="flex items-center gap-1.5 text-on-surface-variant hover:text-primary hover:bg-primary-container/20 px-3 py-1.5 rounded-full transition-all group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">thumb_up</span>
+<span id="thread-upvotes" class="text-label-md font-label-md">0</span>
+</button>
+<button type="button" class="flex items-center gap-1.5 text-on-surface-variant hover:text-primary hover:bg-primary-container/20 px-3 py-1.5 rounded-full transition-all group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">chat_bubble</span>
+<span id="thread-reply-count-text" class="text-label-md font-label-md">0 Replies</span>
+</button>
+<button type="button" class="flex items-center gap-1.5 text-on-surface-variant hover:text-primary hover:bg-primary-container/20 px-3 py-1.5 rounded-full transition-all group hidden sm:flex">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">share</span>
+<span class="text-label-md font-label-md">Share</span>
+</button>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<button type="button" class="flex items-center gap-1.5 bg-secondary-container text-on-secondary-container hover:bg-primary-container px-3.5 py-1.5 rounded-full text-label-md font-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Mark as Resolved</span>
+</button>
+<button id="thread-delete-btn" type="button" class="hidden items-center gap-1.5 border border-[#ba1a1a]/40 text-[#ba1a1a] hover:bg-[#ffdad6]/60 px-3.5 py-1.5 rounded-full text-label-md font-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span>Delete Post</span>
+</button>
+<button type="button" class="text-on-surface-variant hover:text-on-surface p-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</footer>
+</article>
+<!-- Responses Section (Populated exclusively from MongoDB) -->
+<section class="flex flex-col gap-stack-lg mt-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-2">
+<h2 id="thread-responses-heading" class="text-headline-md font-headline-md text-on-surface">Neighbor Responses <span class="text-on-surface-variant font-normal">(0)</span></h2>
+<div class="relative group">
+<button type="button" class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors py-1 px-2 rounded-md hover:bg-surface-container">
+                            Sort by: Most Helpful
+                            <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+<div id="thread-responses-list" class="flex flex-col gap-4">
+<div class="bg-surface-container-lowest border border-dashed border-outline-variant rounded-xl p-8 text-center">
+<span class="material-symbols-outlined text-primary text-[32px]">forum</span>
+<p class="font-label-md text-label-md text-on-surface mt-2">No replies yet</p>
+<p class="text-label-sm text-on-surface-variant mt-1">Be the first verified Barasat neighbor to share advice or help out.</p>
+</div>
+</div>
+</section>
+<!-- Bottom Input Area (Sticky on mobile, static on desktop) -->
+<div class="mt-8 bg-surface border border-outline-variant rounded-xl p-4 md:p-6 shadow-sm sticky bottom-20 md:static z-10">
+<div class="flex items-start gap-4">
+<img data-user-avatar="1" alt="Your avatar" class="w-10 h-10 rounded-full object-cover hidden sm:block border border-outline-variant bg-surface-container-high" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='48' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='36' font-weight='700'%3ELT%3C/text%3E%3C/svg%3E"/>
+<div class="flex-1 flex flex-col gap-3">
+<div class="relative rounded-lg border border-outline-variant bg-surface-container-lowest focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all overflow-hidden">
+<textarea id="thread-reply-input" aria-label="Write a response" class="w-full bg-transparent border-none text-body-md font-body-md text-on-surface resize-none focus:ring-0 p-3" placeholder="Join the conversation... Share your experience or advice." rows="3"></textarea>
+<!-- Editor Toolbar -->
+<div class="flex items-center justify-between bg-surface-container-low px-2 py-1.5 border-t border-outline-variant/50">
+<div class="flex items-center gap-1">
+<button type="button" class="text-on-surface-variant hover:text-primary p-1.5 rounded hover:bg-surface-container-high transition-colors" title="Formatting">
+<span class="material-symbols-outlined text-[20px]">format_bold</span>
+</button>
+<button type="button" class="text-on-surface-variant hover:text-primary p-1.5 rounded hover:bg-surface-container-high transition-colors" title="Attach image">
+<span class="material-symbols-outlined text-[20px]">image</span>
+</button>
+<button type="button" class="text-on-surface-variant hover:text-primary p-1.5 rounded hover:bg-surface-container-high transition-colors" title="Tag location">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</button>
+</div>
+<button type="button" class="bg-primary hover:bg-on-primary-fixed-variant text-on-primary px-4 py-1.5 rounded-full font-label-sm text-label-sm font-semibold transition-colors active:scale-95">
+                                    Send Reply
+                                </button>
+</div>
+</div>
+<p class="text-[11px] text-on-surface-variant/70 text-right px-1">
+                            Be neighborly. Familiarize yourself with our <a class="underline hover:text-primary" href="#">Community Guidelines</a>.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="docked full-width bottom-0 fixed md:hidden z-50 border-t border-outline-variant dark:border-outline shadow-lg flex justify-around items-center h-16 w-full px-2 pb-safe bg-surface dark:bg-inverse-surface">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant w-full h-full active:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">home</span>
+<span class="text-label-sm font-label-sm text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant w-full h-full active:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">groups</span>
+<span class="text-label-sm font-label-sm text-[10px]">Directory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant w-full h-full active:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">handyman</span>
+<span class="text-label-sm font-label-sm text-[10px]">Services</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-inverse-primary w-full h-full active:bg-surface-container transition-colors scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px] fill">forum</span>
+<span class="text-label-sm font-label-sm text-[10px] font-bold">Community</span>
+</a>
+</nav>
+</div>
+<script src="../sidebar.js" defer></script>
+<script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body></html>

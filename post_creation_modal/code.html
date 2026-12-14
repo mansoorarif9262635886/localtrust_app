@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Create New Query - LocalTrust</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#0f766e",
+            "surface-tint": "#115e59",
+            "on-primary": "#ffffff",
+            "primary-container": "#ccfbf1",
+            "on-primary-container": "#115e59",
+            "primary-fixed": "#bbece8",
+            "primary-fixed-dim": "#a0d0cc",
+            "on-primary-fixed": "#00201f",
+            "on-primary-fixed-variant": "#115e59",
+            "inverse-primary": "#a0d0cc",
+            "secondary": "#506260",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#d0e4e1",
+            "on-secondary-container": "#0f766e",
+            "secondary-fixed": "#d3e6e4",
+            "secondary-fixed-dim": "#b7cac8",
+            "on-secondary-fixed": "#0d1e1d",
+            "on-secondary-fixed-variant": "#394a48",
+            "tertiary": "#815342",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#f8bba6",
+            "on-tertiary-container": "#764939",
+            "tertiary-fixed": "#ffdbcf",
+            "tertiary-fixed-dim": "#f5b9a4",
+            "on-tertiary-fixed": "#321206",
+            "on-tertiary-fixed-variant": "#663c2c",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "background": "#f9f9f9",
+            "on-background": "#191c1c",
+            "surface": "#f9f9f9",
+            "surface-bright": "#f9f9f9",
+            "surface-dim": "#d9dada",
+            "surface-variant": "#e2e3e2",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f3f4f3",
+            "surface-container": "#edeeee",
+            "surface-container-high": "#e7e8e8",
+            "surface-container-highest": "#e2e3e2",
+            "on-surface": "#191c1c",
+            "on-surface-variant": "#404847",
+            "inverse-surface": "#2e3131",
+            "inverse-on-surface": "#f0f1f0",
+            "outline": "#707978",
+            "outline-variant": "#c0c8c7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.375rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-md": "12px",
+            "base": "8px",
+            "stack-lg": "24px",
+            "gutter": "16px",
+            "stack-sm": "4px",
+            "container-margin": "24px"
+          },
+          "fontFamily": {
+            "label-md": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "headline-md": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "headline-lg-mobile": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .lt-cat-card.is-selected {
+      border-color: #0f766e !important;
+      background-color: rgba(15, 118, 110, 0.1) !important;
+      color: #0f766e !important;
+      box-shadow: 0 0 0 1px #0f766e;
+    }
+    .lt-cat-card.is-selected .material-symbols-outlined {
+      color: #0f766e !important;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .lt-radius-pill.is-selected {
+      background-color: #0f766e !important;
+      color: #ffffff !important;
+      border-color: #0f766e !important;
+    }
+    .lt-field-error {
+      border-color: #ba1a1a !important;
+      box-shadow: 0 0 0 1px rgba(186, 26, 26, 0.25) !important;
+    }
+    .lt-urgent-box.is-urgent {
+      border-color: #ba1a1a !important;
+      background-color: #fff5f5 !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex items-center justify-center p-3 sm:p-4 relative overflow-x-hidden font-body-md">
+  <!-- Ambient Background -->
+  <div class="fixed inset-0 bg-cover bg-center w-full h-full opacity-25 filter blur-md pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8bcmtVpy_jtAeBYrjtNoln2SWB2MjN7UM_86xgSyMhgOK9c7B2J2yLD9fJowNd0DqNTuq6kU9snzv_JseNkTVKOfQoYherHxq1deGUCKoiXlvuCjB4S-_cipMt8FBUYv72nazxyGhXGbdf396Flhq_osBTanqGhul8QlfVT2VI7jkgnschMrvorPjxrXeUYl6eRRECtamjQoeRHpzdy90wSgS3rQrUbPqpA2XmcAztHrquKfsM2jj')"></div>
+  <div class="fixed inset-0 bg-background/80 backdrop-blur-sm z-0 pointer-events-none"></div>
+
+  <!-- Scrollable Modal Container (max-h-[85vh] so nothing clips on desktop or smaller screens) -->
+  <main class="relative z-10 w-full max-w-[640px] max-h-[85vh] bg-surface-container-lowest rounded-xl shadow-[0px_16px_48px_rgba(0,0,0,0.14)] border border-outline-variant overflow-hidden flex flex-col">
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-20 shrink-0 px-5 sm:px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+      <div class="min-w-0 pr-3">
+        <h1 class="font-headline-md text-headline-md text-on-surface">Create New Query</h1>
+        <p class="text-[13px] text-on-surface-variant mt-0.5 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-primary">lock</span>
+          <span>Your exact location will be hidden</span>
+        </p>
+      </div>
+      <button type="button" aria-label="Close modal" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors shrink-0">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+
+    <!-- Scrollable Form Body -->
+    <div id="query-modal-scroll" class="flex-1 min-h-0 overflow-y-auto px-5 sm:px-6 py-5">
+      <form id="create-query-form" class="flex flex-col gap-5" novalidate>
+        <!-- 1. Category Selector Cards -->
+        <fieldset>
+          <legend class="font-label-md text-label-md text-on-surface mb-2.5">
+            Category <span class="text-error">*</span>
+          </legend>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="category-cards">
+            <label class="relative cursor-pointer group">
+              <input class="sr-only" name="category" type="radio" value="services" checked/>
+              <div class="lt-cat-card is-selected h-[84px] rounded-lg border border-outline-variant bg-surface flex flex-col items-center justify-center gap-1.5 text-on-surface-variant transition-all hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[26px]">home_repair_service</span>
+                <span class="font-label-sm text-[13px] font-semibold">Services</span>
+              </div>
+            </label>
+            <label class="relative cursor-pointer group">
+              <input class="sr-only" name="category" type="radio" value="medical"/>
+              <div class="lt-cat-card h-[84px] rounded-lg border border-outline-variant bg-surface flex flex-col items-center justify-center gap-1.5 text-on-surface-variant transition-all hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[26px] text-[#ba1a1a]">medical_services</span>
+                <span class="font-label-sm text-[13px] font-semibold">Medical</span>
+              </div>
+            </label>
+            <label class="relative cursor-pointer group">
+              <input class="sr-only" name="category" type="radio" value="tool_library"/>
+              <div class="lt-cat-card h-[84px] rounded-lg border border-outline-variant bg-surface flex flex-col items-center justify-center gap-1.5 text-on-surface-variant transition-all hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[26px] text-[#0f766e]">build</span>
+                <span class="font-label-sm text-[13px] font-semibold">Tool Library</span>
+              </div>
+            </label>
+            <label class="relative cursor-pointer group">
+              <input class="sr-only" name="category" type="radio" value="general"/>
+              <div class="lt-cat-card h-[84px] rounded-lg border border-outline-variant bg-surface flex flex-col items-center justify-center gap-1.5 text-on-surface-variant transition-all hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[26px]">forum</span>
+                <span class="font-label-sm text-[13px] font-semibold">General</span>
+              </div>
+            </label>
+          </div>
+          <p id="err-category" class="hidden text-[12px] font-medium text-error mt-1.5"></p>
+        </fieldset>
+
+        <!-- 2. Adaptive Category-Specific Quick Fields -->
+        <div id="category-quick-fields" class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/80">
+          <!-- Services Quick Fields -->
+          <div data-cat-panel="services" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="svcType">Service Type</label>
+              <select id="svcType" data-custom-target="svcCustomWrap" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[13.5px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Plumbing (Pipe leak, tap, sink, drainage)">Plumbing (Pipe leak, tap, sink, drainage)</option>
+                <option value="Electrical (Wiring, MCB, switchboard, inverter)">Electrical (Wiring, MCB, switchboard, inverter)</option>
+                <option value="AC / Appliance (AC service, fridge, washing machine, geyser)">AC / Appliance (AC service, fridge, washing machine, geyser)</option>
+                <option value="Carpentry &amp; Mason (Door/window, lock, tile, minor repair)">Carpentry &amp; Mason (Door/window, lock, tile, minor repair)</option>
+                <option value="Pest &amp; Cleaning (Deep clean, tank clean, pest control)">Pest &amp; Cleaning (Deep clean, tank clean, pest control)</option>
+                <option value="Tutoring &amp; Coaching (School subjects, coding, music)">Tutoring &amp; Coaching (School subjects, coding, music)</option>
+                <option value="Moving &amp; Delivery (Packers, local shifting, parcel pickup)">Moving &amp; Delivery (Packers, local shifting, parcel pickup)</option>
+                <option value="Other">Other (Specify custom service)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="svcTime">Preferred Time Window</label>
+              <select id="svcTime" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[13.5px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Right Now / Urgent">Right Now / Urgent</option>
+                <option value="Today (Morning / Evening)" selected>Today (Morning / Evening)</option>
+                <option value="Within 24 Hours">Within 24 Hours</option>
+                <option value="This Weekend">This Weekend</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+            <div id="svcCustomWrap" class="hidden sm:col-span-2">
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="svcCustom">
+                Custom Service Needed <span class="text-error">*</span>
+              </label>
+              <input id="svcCustom" type="text" maxlength="100" autocomplete="off"
+                placeholder="e.g., Overhead water tank motor repair, solar panel cleaning, tailoring..."
+                class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[14px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+              <p id="err-svcCustom" class="hidden text-[12px] font-medium text-error mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Medical Quick Fields -->
+          <div data-cat-panel="medical" class="hidden grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="medType">Support Type</label>
+              <select id="medType" data-custom-target="medCustomWrap" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[13.5px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Medicine Pickup (Pharmacy prescription delivery)">Medicine Pickup (Pharmacy prescription delivery)</option>
+                <option value="Doctor / Clinic Escort (Hospital or clinic visit assistance)">Doctor / Clinic Escort (Hospital or clinic visit assistance)</option>
+                <option value="First Aid &amp; Care Info (Home nursing, BP/sugar check, advice)">First Aid &amp; Care Info (Home nursing, BP/sugar check, advice)</option>
+                <option value="Blood / Oxygen / Emergency Supply (Urgent medical need)">Blood / Oxygen / Emergency Supply (Urgent medical need)</option>
+                <option value="Diagnostic / Lab Sample Help (Pathology, ECG, home collection)">Diagnostic / Lab Sample Help (Pathology, ECG, home collection)</option>
+                <option value="Other">Other (Specify custom medical support)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="medUrgencyNote">Urgency / Timing Note</label>
+              <input id="medUrgencyNote" type="text" autocomplete="off" placeholder="e.g., Needed before pharmacy closes at 8 PM" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[14px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+            </div>
+            <div id="medCustomWrap" class="hidden sm:col-span-2">
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="medCustom">
+                Custom Medical Support <span class="text-error">*</span>
+              </label>
+              <input id="medCustom" type="text" maxlength="100" autocomplete="off"
+                placeholder="e.g., Wheelchair borrow for 2 days, pediatric clinic recommendation..."
+                class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[14px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+              <p id="err-medCustom" class="hidden text-[12px] font-medium text-error mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Tool Library Quick Fields -->
+          <div data-cat-panel="tool_library" class="hidden grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="toolItem">Item Needed</label>
+              <select id="toolItem" data-custom-target="toolCustomWrap" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[13.5px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Cordless Drill &amp; Bit Set (Wall mounting, wood/metal drilling)">Cordless Drill &amp; Bit Set (Wall mounting, wood/metal drilling)</option>
+                <option value="Extension / Step Ladder (Fan cleaning, bulb/curtain fixing)">Extension / Step Ladder (Fan cleaning, bulb/curtain fixing)</option>
+                <option value="Pressure Washer (Car, bike, balcony &amp; driveway wash)">Pressure Washer (Car, bike, balcony &amp; driveway wash)</option>
+                <option value="Gardening &amp; Lawn Tools (Pruner, hedge trimmer, spade)">Gardening &amp; Lawn Tools (Pruner, hedge trimmer, spade)</option>
+                <option value="Hand Tool Kit (Wrench, hammer, pliers, screwdriver set)">Hand Tool Kit (Wrench, hammer, pliers, screwdriver set)</option>
+                <option value="Heavy Extension Cord / Inverter Backup (Power &amp; lighting)">Heavy Extension Cord / Inverter Backup (Power &amp; lighting)</option>
+                <option value="Other">Other (Specify custom tool/equipment)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="toolDuration">Borrow Duration</label>
+              <select id="toolDuration" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[13.5px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Few Hours (Same Day)">Few Hours (Same Day)</option>
+                <option value="1 Day" selected>1 Day</option>
+                <option value="Weekend (2 Days)">Weekend (2 Days)</option>
+                <option value="3 Days">3 Days</option>
+                <option value="1 Week">1 Week</option>
+              </select>
+            </div>
+            <div id="toolCustomWrap" class="hidden sm:col-span-2">
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="toolCustom">
+                Custom Tool / Equipment <span class="text-error">*</span>
+              </label>
+              <input id="toolCustom" type="text" maxlength="100" autocomplete="off"
+                placeholder="e.g., Soldering iron, cycle air pump, wet/dry vacuum cleaner..."
+                class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[14px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+              <p id="err-toolCustom" class="hidden text-[12px] font-medium text-error mt-1"></p>
+            </div>
+          </div>
+
+          <!-- General Quick Fields -->
+          <div data-cat-panel="general" class="hidden grid-cols-1 gap-3">
+            <div>
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="genTopic">Topic Tag</label>
+              <select id="genTopic" data-custom-target="genCustomWrap" class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[13.5px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Lost &amp; Found (Pets, keys, documents, belongings)">Lost &amp; Found (Pets, keys, documents, belongings)</option>
+                <option value="Local Recommendation (Doctors, shops, eateries, schools)">Local Recommendation (Doctors, shops, eateries, schools)</option>
+                <option value="Community Event &amp; Meetup (Puja, playdate, RWA meeting)">Community Event &amp; Meetup (Puja, playdate, RWA meeting)</option>
+                <option value="Civic &amp; Utility Update (Water supply, WBSEDCL power, roadwork)">Civic &amp; Utility Update (Water supply, WBSEDCL power, roadwork)</option>
+                <option value="Neighborhood Safety &amp; Alert (Traffic, waterlogging, security)">Neighborhood Safety &amp; Alert (Traffic, waterlogging, security)</option>
+                <option value="Other">Other (Specify custom topic)</option>
+              </select>
+            </div>
+            <div id="genCustomWrap" class="hidden">
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="genCustom">
+                Custom Topic <span class="text-error">*</span>
+              </label>
+              <input id="genCustom" type="text" maxlength="100" autocomplete="off"
+                placeholder="e.g., Carpool to Salt Lake Sector V, book swap, pet sitting..."
+                class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-[14px] text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"/>
+              <p id="err-genCustom" class="hidden text-[12px] font-medium text-error mt-1"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Query Title -->
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="queryTitle">
+            Query Title <span class="text-error">*</span>
+          </label>
+          <input id="queryTitle" name="queryTitle" type="text" required maxlength="110" value="" autocomplete="off"
+            placeholder="e.g., Need a plumber for leaking kitchen sink"
+            class="w-full h-11 px-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-[15px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors placeholder:text-on-surface-variant/60"/>
+          <p id="err-title" class="hidden text-[12px] font-medium text-error mt-1.5"></p>
+        </div>
+
+        <!-- 4. Smart Geo-Fenced Location & Radius -->
+        <div class="p-3.5 rounded-xl border border-outline-variant bg-surface-container-low/80 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0f766e]">
+              <span class="material-symbols-outlined text-[17px]">location_on</span>
+              <span id="posting-near-badge">Enter your locality or use quick location buttons • Exact GPS hidden</span>
+            </div>
+            <span id="geo-status-note" class="text-[11.5px] text-on-surface-variant"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group" aria-label="Location source">
+            <button type="button" id="loc-mode-current"
+              class="lt-loc-mode h-9 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[16px]">my_location</span>
+              <span>Current Detected Location</span>
+            </button>
+            <button type="button" id="loc-mode-home"
+              class="lt-loc-mode h-9 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-surface-container transition-colors">
+              <span class="material-symbols-outlined text-[16px]">home_pin</span>
+              <span>Saved Home Locality</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="queryArea">
+                Neighborhood / Locality
+              </label>
+              <input id="queryArea" name="queryArea" type="text" list="barasat-localities" value="" autocomplete="off"
+                placeholder="Type locality (e.g., Kazipara, Barasat)"
+                class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-[14px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors placeholder:text-on-surface-variant/60"/>
+              <datalist id="barasat-localities">
+                <option value="Kazipara, Barasat"></option>
+                <option value="Colony More, Barasat"></option>
+                <option value="Nandagarh, Barasat"></option>
+                <option value="Banamalipur, Barasat"></option>
+                <option value="Ramkrishnapur, Barasat"></option>
+                <option value="Champadali More, Barasat"></option>
+                <option value="Kalikapur, Barasat"></option>
+                <option value="Madhyamgram, Kolkata"></option>
+                <option value="Salt Lake Sector V, Kolkata"></option>
+              </datalist>
+            </div>
+            <div>
+              <span class="block text-[12.5px] font-semibold text-on-surface mb-1">Radar Radius</span>
+              <div class="grid grid-cols-3 gap-2" id="radius-pills" role="radiogroup" aria-label="Geo-fence radius">
+                <button type="button" data-radius="1 km" class="lt-radius-pill h-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant text-[13px] font-semibold hover:bg-surface-container transition-colors">1 km</button>
+                <button type="button" data-radius="5 km" class="lt-radius-pill is-selected h-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant text-[13px] font-semibold hover:bg-surface-container transition-colors">5 km</button>
+                <button type="button" data-radius="10 km" class="lt-radius-pill h-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant text-[13px] font-semibold hover:bg-surface-container transition-colors">10 km</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[12.5px] font-semibold text-on-surface mb-1" for="queryLandmark">
+              Specific Landmark / Road <span class="text-on-surface-variant font-normal text-[12px]">(Optional)</span>
+            </label>
+            <input id="queryLandmark" name="queryLandmark" type="text" maxlength="80"
+              placeholder="e.g., Near Colony More / Barasat Station (700124)"
+              class="w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-[14px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors placeholder:text-on-surface-variant/60"/>
+            <p class="text-[11.5px] text-on-surface-variant mt-1">Only your approximate locality is displayed publicly — exact GPS coordinates remain private.</p>
+          </div>
+        </div>
+
+        <!-- 5. Details / Description + Voice Note + Character Counter -->
+        <div>
+          <div class="flex justify-between items-center mb-1.5 gap-2">
+            <label class="block font-label-md text-label-md text-on-surface" for="queryDescription">
+              Details / Description <span class="text-error">*</span>
+            </label>
+            <button type="button" aria-label="Record Voice Note"
+              class="inline-flex items-center gap-1.5 text-primary hover:text-surface-tint font-label-sm text-[12.5px] font-semibold bg-secondary-container/70 hover:bg-secondary-container px-3 py-1.5 rounded-full transition-colors shrink-0">
+              <span class="material-symbols-outlined filled text-[16px]">mic</span>
+              <span>Record Voice Note</span>
+            </button>
+          </div>
+          <textarea id="queryDescription" name="queryDescription" required maxlength="500" rows="4" autocomplete="off"
+            placeholder="Describe what you need, helpful context, and how neighbors can reach or help you..."
+            class="w-full px-3.5 py-2.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface text-[14.5px] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors resize-y placeholder:text-on-surface-variant/60"></textarea>
+          <div class="flex items-center justify-between mt-1 gap-2">
+            <p id="err-description" class="hidden text-[12px] font-medium text-error"></p>
+            <span id="desc-counter" class="text-[12px] text-on-surface-variant ml-auto">0 / 500</span>
+          </div>
+        </div>
+
+        <!-- 6. Mark as Urgent Toggle -->
+        <div id="urgent-box" class="lt-urgent-box flex items-center justify-between gap-4 p-3.5 rounded-lg border border-outline-variant bg-surface transition-colors">
+          <div class="min-w-0">
+            <span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[18px] text-[#ba1a1a]">warning</span>
+              <span>Mark as Urgent</span>
+            </span>
+            <p class="text-[13px] text-on-surface-variant mt-0.5">Adds a high-visibility Urgent badge and surfaces your query near the top of the radar.</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input id="queryUrgent" class="sr-only peer" type="checkbox"/>
+            <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary peer-focus:ring-offset-2 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#ba1a1a]"></div>
+          </label>
+        </div>
+      </form>
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="sticky bottom-0 z-20 shrink-0 px-5 sm:px-6 py-3.5 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between gap-3">
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-[12px] text-on-surface-variant">
+        <span class="material-symbols-outlined text-[16px] text-primary">verified_user</span>
+        Verified Barasat, Kolkata neighbors only
+      </span>
+      <div class="flex items-center gap-2.5 ml-auto">
+        <button type="button" class="px-5 h-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors whitespace-nowrap">
+          Cancel
+        </button>
+        <button type="submit" form="create-query-form" class="px-5 h-10 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white font-label-md text-label-md shadow-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">send</span>
+          <span>Post Query</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../src/data/mockLocalTrust.js" defer></script>
+<script src="../src/ui/viewState.js" defer></script>
+<script src="../src/services/api.js" defer></script>
+<script src="../src/services/geolocation.js" defer></script>
+<script src="../app.js" defer></script>
+</body>
+</html>
