@@ -10,6 +10,8 @@
   const TOKEN_KEY = "localtrust_auth_token";
   const USER_KEY = "localtrust_auth_user";
 
+  const DEFAULT_API_BASE_URL = "https://localtrust-app.onrender.com/api";
+
   function resolveBaseUrl() {
     const win = typeof window !== "undefined" ? window : {};
     const envObj = win.ENV || win.__ENV__ || {};
@@ -20,7 +22,7 @@
       envObj.REACT_APP_API_URL ||
       procEnv.VITE_API_URL ||
       procEnv.REACT_APP_API_URL ||
-      "http://localhost:5000/api";
+      DEFAULT_API_BASE_URL;
     return String(configured).replace(/\/+$/, "");
   }
 
@@ -67,7 +69,7 @@
     return Boolean(getToken());
   }
 
-  async function request(endpoint, { method = "GET", body, params, timeoutMs = 4500 } = {}) {
+  async function request(endpoint, { method = "GET", body, params, timeoutMs = 20000 } = {}) {
     let url = `${BASE_URL}${endpoint.startsWith("/") ? endpoint : "/" + endpoint}`;
     if (params && typeof params === "object") {
       const qs = new URLSearchParams();
@@ -139,7 +141,7 @@
     request,
 
     // Health
-    health: () => request("/health", { timeoutMs: 2000 }),
+    health: () => request("/health", { timeoutMs: 12000 }),
 
     // Auth
     register: async (payload) => {

@@ -16,6 +16,10 @@ const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 
 const allowedOrigins = new Set([
   CLIENT_URL,
+  "https://localtrust-app.onrender.com",
+  "capacitor://localhost",
+  "http://localhost",
+  "https://localhost",
   "http://localhost:3000",
   "http://127.0.0.1:3000",
 ]);
@@ -29,6 +33,8 @@ app.use(
       return callback(null, true);
     },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "Accept"],
   })
 );
 app.use(express.json({ limit: "5mb" }));

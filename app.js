@@ -1206,7 +1206,7 @@
                     submitBtn.textContent = activeMode === "login" ? "Sign In" : "Create Account";
                   }
                   errEl.textContent = err.isNetworkError
-                    ? "Backend server is not running on http://localhost:5000. Start server/index.js first or continue browsing in offline preview mode."
+                    ? "Could not reach the LocalTrust backend (https://localtrust-app.onrender.com). If the server is waking up, wait a few seconds and try again."
                     : err.message;
                   errEl.style.display = "block";
                 }
