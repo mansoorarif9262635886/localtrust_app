@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -58,3 +61,15 @@ jobs:
           name: LocalTrust-debug-apk
           path: LocalTrust-debug.apk
           retention-days: 30
+
+      - name: Publish direct-download APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest-apk >/dev/null 2>&1; then
+            gh release upload latest-apk LocalTrust-debug.apk --clobber
+          else
+            gh release create latest-apk LocalTrust-debug.apk \
+              --title "LocalTrust Android APK (Latest)" \
+              --notes "Latest debug APK connected to https://localtrust-app.onrender.com"
+          fi
