@@ -1,4 +1,6 @@
 require("dotenv").config();
+const fs = require("fs");
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
@@ -58,6 +60,40 @@ app.use("/api/users", authRoutes);
 app.use("/api/queries", queryRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api", communityRoutes);
+
+// Safe frontend PWA static hosting (whitelisted files & screen directories only)
+const FRONTEND_ROOT = path.resolve(__dirname, "..");
+const ALLOWED_ROOT_FILES = ["app.js", "sidebar.js", "manifest.json"];
+
+for (const fileName of ALLOWED_ROOT_FILES) {
+  const fullPath = path.join(FRONTEND_ROOT, fileName);
+  if (fs.existsSync(fullPath)) {
+    app.get(`/${fileName}`, (_req, res) => res.sendFile(fullPath));
+  }
+}
+
+for (const staticDir of ["icons", "src"]) {
+  const dirPath = path.join(FRONTEND_ROOT, staticDir);
+  if (fs.existsSync(dirPath)) {
+    app.use(`/${staticDir}`, express.static(dirPath, { dotfiles: "deny" }));
+  }
+}
+
+try {
+  for (const entry of fs.readdirSync(FRONTEND_ROOT, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
+    const screenHtml = path.join(FRONTEND_ROOT, entry.name, "code.html");
+    if (fs.existsSync(screenHtml)) {
+      app.use(`/${entry.name}`, express.static(path.join(FRONTEND_ROOT, entry.name), { dotfiles: "deny" }));
+    }
+  }
+} catch (_err) {
+  // Ignore if running in an API-only directory layout
+}
+
+app.get("/", (_req, res) => {
+  res.redirect("/local_feed_geo_fenced_radar/code.html");
+});
 
 // 404 + unified JSON error handler
 app.use(notFoundHandler);
